@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @jajak/web dev",
+    "dev": "pnpm --parallel --filter './apps/*' dev",
     "build": "pnpm --filter @jajak/web build",
-    "typecheck": "tsc --noEmit && pnpm --filter @jajak/web typecheck",
+    "typecheck": "tsc --noEmit && pnpm --filter @jajak/web typecheck && pnpm --filter @jajak/admin typecheck",
     "test": "vitest run"
   },
   "devDependencies": {

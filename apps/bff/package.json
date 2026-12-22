@@ -1,0 +1,17 @@
+{
+  "name": "@jajak/bff",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2",
+    "@jajak/survey-schema": "workspace:*",
+    "hono": "^4",
+    "tsx": "^4",
+    "zod": "^4"
+  }
+}

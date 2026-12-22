@@ -1,15 +1,10 @@
-import type { I18n } from '@jajak/survey-schema';
+import type { SurveyListItem } from '@jajak/survey-schema';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import type { ResponseState } from '@/lib/mock-bff';
 import { SurveyIcon } from './SurveyIcon';
 import styles from './SurveyList.module.less';
 
-interface SurveyListProps {
-  surveys: { slug: string; title: I18n; summary: I18n; minutes: number; state: ResponseState | null }[];
-}
-
-export function SurveyList({ surveys }: SurveyListProps) {
+export function SurveyList({ surveys }: { surveys: SurveyListItem[] }) {
   const t = useTranslations();
   const locale = useLocale();
   return (

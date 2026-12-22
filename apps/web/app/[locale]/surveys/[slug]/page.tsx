@@ -5,14 +5,14 @@ import { getLocale } from 'next-intl/server';
 import { notFound, redirect } from 'next/navigation';
 import { SurveyFlow } from '@/components/SurveyFlow';
 import { alternates } from '@/lib/alternates';
-import { currentMember, getSurvey, listSurveys } from '@/lib/mock-bff';
+import { currentMember, getSurvey, listSurveys } from '@/lib/bff';
 
 type Props = PageProps<'/[locale]/surveys/[slug]'>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const locale = await getLocale();
-  const survey = listSurveys(null).find((s) => s.slug === slug);
+  const survey = (await listSurveys()).find((s) => s.slug === slug);
   if (!survey) return {};
   return { title: survey.title[locale], description: survey.summary[locale], alternates: alternates(locale, `/surveys/${slug}`) };
 }
@@ -30,8 +30,15 @@ function prefillFrom(query: Record<string, string | string[] | undefined>, versi
 }
 
 export default async function SurveyPage({ params, searchParams }: Props) {
-  const [{ slug }, query, locale, member] = await Promise.all([params, searchParams, getLocale(), currentMember()]);
-  if (!listSurveys(null).some((s) => s.slug === slug)) notFound();
+  const { slug } = await params;
+  const [query, locale, member, surveys, survey] = await Promise.all([
+    searchParams,
+    getLocale(),
+    currentMember(),
+    listSurveys(),
+    getSurvey(slug),
+  ]);
+  if (!surveys.some((s) => s.slug === slug)) notFound();
 
   if (!member) {
     const pairs = Object.entries(query).filter((pair): pair is [string, string] => typeof pair[1] === 'string');
@@ -39,9 +46,8 @@ export default async function SurveyPage({ params, searchParams }: Props) {
     redirect(`/${locale}/login?next=${encodeURIComponent(`/${locale}/surveys/${slug}${search}`)}`);
   }
 
-  const survey = getSurvey(slug, member);
   if (!survey) notFound();
   const step = typeof query['step'] === 'string' ? query['step'] : undefined;
-  const nextSurvey = listSurveys(member).find((s) => s.slug !== slug && (s.state === null || s.state === 'in_progress'));
+  const nextSurvey = surveys.find((s) => s.slug !== slug && (s.state === null || s.state === 'in_progress'));
   return <SurveyFlow survey={survey} prefill={prefillFrom(query, survey.version)} step={step} nextSurvey={nextSurvey} />;
 }

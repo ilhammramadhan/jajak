@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { currentMember, members } from '@/lib/mock-bff';
-import { logout } from '@/lib/session';
+import { currentMember } from '@/lib/bff';
 import styles from './Header.module.less';
 import { LanguageSwitch } from './LanguageSwitch';
 
@@ -19,9 +18,9 @@ export async function Header() {
         {member ? (
           <>
             <Link href="/my-surveys">{t('mySurveys')}</Link>
-            <form action={logout}>
-              <input type="hidden" name="locale" value={locale} />
-              <button type="submit" className="link" title={members[member]}>
+            <form action="/api/web/logout" method="post">
+              <input type="hidden" name="next" value={`/${locale}`} />
+              <button type="submit" className="link" title={member.name}>
                 {t('logout')}
               </button>
             </form>

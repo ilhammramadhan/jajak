@@ -1,0 +1,145 @@
+.panes {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 370px;
+  align-items: start;
+  gap: 20px;
+}
+
+.outline,
+.panel {
+  position: sticky;
+  top: 76px;
+  overflow-y: auto;
+  max-height: calc(100vh - 96px);
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.outline {
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: #f6f2fb;
+  }
+
+  &[data-strong] {
+    font-weight: 700;
+  }
+
+  &[aria-current] {
+    background: #fde3eb;
+    color: #a81a45;
+  }
+
+  &[data-problem='true'] {
+    box-shadow: inset 3px 0 0 #b3201b;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+  }
+}
+
+.tools {
+  padding: 2px 4px;
+}
+
+.preview {
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+}
+
+.sheet {
+  display: grid;
+  gap: 8px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  border-radius: 28px;
+  background: #fff;
+  font-size: 16px;
+
+  h2 {
+    margin: 0 12px 8px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+}
+
+.question {
+  scroll-margin: 90px 0 24px;
+  padding: 14px 12px;
+  border-radius: 20px;
+  transition: box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 0 0 2px var(--line-soft);
+  }
+
+  &[data-selected] {
+    box-shadow: 0 0 0 2px #7a4fd0;
+  }
+}
+
+.condition {
+  margin: 0 0 8px;
+  color: #7a4fd0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.problem {
+  margin: 0 0 12px;
+  color: #b3201b;
+  font-weight: 600;
+}
+
+@media (max-width: 1180px) {
+  .panes {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .panel {
+    position: static;
+    grid-column: 1 / -1;
+    max-height: none;
+  }
+}

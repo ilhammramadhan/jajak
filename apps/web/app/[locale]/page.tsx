@@ -4,7 +4,7 @@ import { ChildFace } from '@/components/ChildFace';
 import { PickCards } from '@/components/PickCards';
 import { SurveyList } from '@/components/SurveyList';
 import { alternates } from '@/lib/alternates';
-import { currentMember, listSurveys } from '@/lib/mock-bff';
+import { listSurveys } from '@/lib/bff';
 import styles from './home.module.less';
 
 const ages = [
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const t = await getTranslations('home');
-  const surveys = listSurveys(await currentMember());
+  const surveys = await listSurveys();
 
   return (
     <main id="content" className={`wrap ${styles['main'] ?? ''}`}>

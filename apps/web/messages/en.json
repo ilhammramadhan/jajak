@@ -59,9 +59,11 @@
     "screened_out": "Full for your group"
   },
   "campaign": {
+    "snacks": { "fruit": "Fruit", "fried": "Fried snacks", "biscuit": "Biscuits or sweets", "none": "No snack today" },
     "title": "What did your child snack on today?",
     "intro": "Pick one to answer. A few more quick questions follow.",
     "label": "Choose today's main snack"
   },
+  "error": { "title": "This page didn't load", "body": "Your saved answers are safe. Try again in a moment.", "retry": "Try again" },
   "notFound": { "title": "This page doesn't exist", "body": "The survey may have closed, or the link may be incomplete." }
 }

@@ -1,13 +1,12 @@
 'use client';
 
 import { isAnswered, matchingQuotas, validateQuestion, validateQuestions, visiblePages } from '@jajak/survey-schema';
-import type { Answers, I18n } from '@jajak/survey-schema';
+import type { Answers, SurveyListItem, SurveyPayload } from '@jajak/survey-schema';
 import { formatAnswer, ProgressBar, QuestionField } from '@jajak/survey-ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { Link } from '@/i18n/routing';
-import type { SurveyPayload } from '@/lib/mock-bff';
 import { postAnswers, putProgress } from '@/lib/survey-api';
 import { createSurveyStore } from '@/lib/survey-store';
 import type { Stage } from '@/lib/survey-store';
@@ -22,7 +21,7 @@ const AUTOSAVE_MS = 700;
  * Written only from effects, so it stays empty on the server.
  */
 const unsent = new Map<string, Answers>();
-const unsentKey = ({ member, slug }: SurveyPayload) => `${member}:${slug}`;
+const unsentKey = ({ member, slug }: SurveyPayload) => `${member.id}:${slug}`;
 
 function stepUrl(stage: Stage, pageId: string | undefined): string {
   const step = stage === 'page' ? pageId : stage;
@@ -55,7 +54,7 @@ interface SurveyFlowProps {
   survey: SurveyPayload;
   prefill: Answers;
   step: string | undefined;
-  nextSurvey: { slug: string; title: I18n; minutes: number } | undefined;
+  nextSurvey: SurveyListItem | undefined;
 }
 
 export function SurveyFlow({ survey, prefill, step: urlStep, nextSurvey }: SurveyFlowProps) {
@@ -262,7 +261,7 @@ export function SurveyFlow({ survey, prefill, step: urlStep, nextSurvey }: Surve
               </h1>
               <p className={styles['lead']}>{version.intro[locale]}</p>
             </div>
-            <p>{t('facts', { minutes: survey.minutes })}</p>
+            <p>{t('facts', { minutes: version.minutes })}</p>
             <div className={styles['actions']}>
               <button type="button" className="button" onClick={() => { goTo('page', pages[0]?.id); }}>
                 {t('start')}

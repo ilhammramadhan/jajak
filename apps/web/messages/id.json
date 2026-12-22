@@ -59,9 +59,11 @@
     "screened_out": "Kuota sudah penuh"
   },
   "campaign": {
+    "snacks": { "fruit": "Buah", "fried": "Gorengan", "biscuit": "Biskuit atau permen", "none": "Tidak ngemil" },
     "title": "Hari ini anak Anda ngemil apa?",
     "intro": "Pilih satu untuk menjawab. Setelah itu ada beberapa pertanyaan singkat.",
     "label": "Pilih camilan utama hari ini"
   },
+  "error": { "title": "Halaman gagal dimuat", "body": "Jawaban yang sudah tersimpan tetap aman. Coba lagi sebentar lagi.", "retry": "Coba lagi" },
   "notFound": { "title": "Halaman ini tidak ada", "body": "Surveinya mungkin sudah ditutup, atau tautannya tidak lengkap." }
 }

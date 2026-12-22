@@ -10,7 +10,9 @@ const survey: SurveyVersion = {
   surveyId: 's',
   version: 1,
   title: t('s'),
+  summary: t('s'),
   intro: t(''),
+  minutes: 1,
   publishedAt: '2026-01-01',
   pages: [
     { id: 'p1', questions: [q({ id: 'first', type: 'single', options })] },

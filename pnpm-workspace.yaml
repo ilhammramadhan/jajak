@@ -1,7 +1,11 @@
 packages:
   - apps/*
   - packages/*
-# Both ship prebuilt binaries, so their install scripts aren't needed.
+# These ship prebuilt binaries or only print messages, so their install scripts aren't needed.
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
+  core-js: false
+  core-js-pure: false
+  es5-ext: false
+  esbuild: false

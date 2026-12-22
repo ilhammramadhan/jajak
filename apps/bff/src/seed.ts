@@ -1,31 +1,25 @@
-import type { Condition, I18n, Option, SurveyVersion } from '@jajak/survey-schema';
+import type { Condition, I18n, Option, SurveyDraft } from '@jajak/survey-schema';
 
-export interface SampleSurvey {
+export interface SeedSurvey {
+  id: string;
   slug: string;
-  summary: I18n;
-  minutes: number;
-  version: SurveyVersion;
-  /** Stands in for the live counters the Java service will own. */
-  fullQuotaIds: string[];
+  draft: SurveyDraft;
 }
 
 const option = (id: string, en: string, idText: string): Option => ({ id, label: { en, id: idText } });
 const ageIs = (...ages: string[]): Condition => ({ question: 'childAge', op: 'in', value: ages });
 
-export const surveys: SampleSurvey[] = [
+export const seedSurveys: SeedSurvey[] = [
   {
+    id: 'day',
     slug: 'a-day-with-your-child',
-    summary: {
-      en: 'Meals, sleep, screens and how you are holding up.',
-      id: 'Soal makan, tidur, gawai, dan kabar Anda sendiri.',
-    },
-    minutes: 3,
-    fullQuotaIds: ['surabaya'],
-    version: {
-      surveyId: 'day',
-      version: 1,
-      publishedAt: '2026-12-20T00:00:00Z',
+    draft: {
       title: { en: 'A day with your child', id: 'Sehari bersama anak' },
+      summary: {
+        en: 'Meals, sleep, screens and how you are holding up.',
+        id: 'Soal makan, tidur, gawai, dan kabar Anda sendiri.',
+      },
+      minutes: 3,
       intro: {
         en: 'Tell us what an ordinary day looks like at home. Think of your youngest child when you answer.',
         id: 'Ceritakan hari yang biasa di rumah Anda. Jawab dengan membayangkan anak bungsu Anda.',
@@ -180,21 +174,18 @@ export const surveys: SampleSurvey[] = [
         },
       ],
       quotas: [
-        { id: 'jakarta', label: 'Jakarta', cap: 200, whenFull: 'screenOut', match: { question: 'city', op: 'equals', value: 'jakarta' } },
-        { id: 'surabaya', label: 'Surabaya', cap: 50, whenFull: 'screenOut', match: { question: 'city', op: 'equals', value: 'surabaya' } },
+        { id: 'jakarta', label: 'Jakarta', cap: 40, whenFull: 'screenOut', match: { question: 'city', op: 'equals', value: 'jakarta' } },
+        { id: 'surabaya', label: 'Surabaya', cap: 12, whenFull: 'screenOut', match: { question: 'city', op: 'equals', value: 'surabaya' } },
       ],
     },
   },
   {
+    id: 'snack',
     slug: 'snack-box',
-    summary: { en: 'What children really eat between meals.', id: 'Apa yang sebenarnya dimakan anak di sela makan.' },
-    minutes: 1,
-    fullQuotaIds: [],
-    version: {
-      surveyId: 'snack',
-      version: 1,
-      publishedAt: '2026-12-20T00:00:00Z',
+    draft: {
       title: { en: 'What’s in the snack box?', id: 'Isi kotak camilan' },
+      summary: { en: 'What children really eat between meals.', id: 'Apa yang sebenarnya dimakan anak di sela makan.' },
+      minutes: 1,
       intro: { en: 'Four quick questions about today’s snacks.', id: 'Empat pertanyaan singkat tentang camilan hari ini.' },
       pages: [
         {

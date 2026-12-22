@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import { SurveyList } from '@/components/SurveyList';
 import { Link } from '@/i18n/routing';
-import { currentMember, listSurveys } from '@/lib/mock-bff';
+import { currentMember, listSurveys } from '@/lib/bff';
 import styles from './my-surveys.module.less';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,9 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function MySurveysPage() {
   const t = await getTranslations();
-  const member = await currentMember();
-  if (!member) redirect(`/${await getLocale()}/login?next=${encodeURIComponent(`/${await getLocale()}/my-surveys`)}`);
-  const started = listSurveys(member).filter((survey) => survey.state !== null);
+  if (!(await currentMember())) redirect(`/${await getLocale()}/login?next=${encodeURIComponent(`/${await getLocale()}/my-surveys`)}`);
+  const started = (await listSurveys()).filter((survey) => survey.state !== null);
 
   return (
     <main id="content" className={`wrap ${styles['main'] ?? ''}`}>

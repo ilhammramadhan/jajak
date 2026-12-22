@@ -1,0 +1,25 @@
+{
+  "name": "@jajak/admin",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "PORT=3100 max dev",
+    "build": "max build",
+    "setup": "max setup",
+    "typecheck": "max setup && tsc --noEmit"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5",
+    "@ant-design/pro-components": "^2",
+    "@formily/antd-v5": "^1.2.4",
+    "@formily/core": "^2.3.7",
+    "@formily/react": "^2.3.7",
+    "@jajak/survey-schema": "workspace:*",
+    "@jajak/survey-ui": "workspace:*",
+    "@umijs/max": "^4.7",
+    "antd": "^5.29",
+    "react": "^18.3",
+    "react-dom": "^18.3",
+    "react-is": "^18.3"
+  }
+}

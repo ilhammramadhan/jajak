@@ -77,13 +77,20 @@ export interface Quota {
   whenFull: 'screenOut';
 }
 
-export interface SurveyVersion {
-  surveyId: string;
-  version: number;
+/** The part of a survey an editor changes. Publishing freezes a copy of it. */
+export interface SurveyDraft {
   title: I18n;
+  /** One line for survey lists and search results. */
+  summary: I18n;
   intro: I18n;
+  minutes: number;
   pages: Page[];
   quotas: Quota[];
+}
+
+export interface SurveyVersion extends SurveyDraft {
+  surveyId: string;
+  version: number;
   publishedAt: string;
 }
 

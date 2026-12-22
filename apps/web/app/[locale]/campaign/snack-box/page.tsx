@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
 import { PickCards } from '@/components/PickCards';
 import { SnackDrawing } from '@/components/SnackDrawing';
 import { alternates } from '@/lib/alternates';
-import { surveys } from '@/lib/sample-surveys';
 import styles from '../../home.module.less';
 
-const tints: Record<string, string> = { fruit: 'var(--mint)', fried: 'var(--sun)', biscuit: 'var(--rose)', none: 'var(--sky)' };
+// Each ID is an answer to the survey's first question.
+const snacks = [
+  { id: 'fruit', tint: 'var(--mint)' },
+  { id: 'fried', tint: 'var(--sun)' },
+  { id: 'biscuit', tint: 'var(--rose)' },
+  { id: 'none', tint: 'var(--sky)' },
+] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('campaign');
@@ -16,9 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SnackBoxCampaign() {
   const t = await getTranslations('campaign');
-  const locale = await getLocale();
-  const question = surveys.find((s) => s.slug === 'snack-box')?.version.pages[0]?.questions[0];
-  if (!question?.options) notFound();
 
   return (
     <main id="content" className={`wrap ${styles['main'] ?? ''}`}>
@@ -27,13 +28,8 @@ export default async function SnackBoxCampaign() {
         intro={t('intro')}
         label={t('label')}
         slug="snack-box"
-        question={question.id}
-        cards={question.options.map(({ id, label }) => ({
-          id,
-          label: label[locale],
-          tint: tints[id] ?? 'var(--lilac)',
-          art: <SnackDrawing snack={id} />,
-        }))}
+        question="snack"
+        cards={snacks.map(({ id, tint }) => ({ id, tint, label: t(`snacks.${id}`), art: <SnackDrawing snack={id} /> }))}
       />
     </main>
   );

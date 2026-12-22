@@ -1,5 +1,4 @@
-import type { Answers, Locale } from '@jajak/survey-schema';
-import type { SubmitResult } from './mock-bff';
+import type { Answers, Locale, SubmitResult } from '@jajak/survey-schema';
 
 const url = (slug: string, action: string) => `/api/web/surveys/${encodeURIComponent(slug)}/${action}`;
 const headers = { 'Content-Type': 'application/json' };

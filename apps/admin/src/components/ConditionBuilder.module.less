@@ -1,0 +1,41 @@
+.group {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6f2fb;
+
+  .group {
+    width: 100%;
+    background: #ece4f7;
+  }
+}
+
+.rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+
+.fields {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  min-width: 0;
+
+  > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  > * {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.note {
+  color: var(--ink-soft);
+}
