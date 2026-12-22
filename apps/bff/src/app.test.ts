@@ -1,11 +1,46 @@
-import type { AdminSurvey, ResponsePage, SurveyListItem, SurveyPayload } from '@jajak/survey-schema';
-import { beforeEach, describe, expect, it } from 'vitest';
+import type { SurveyDraft } from '@jajak/survey-schema';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import day from '../../../services/core/src/main/resources/demo/day.json';
 import { createApp } from './app';
+import { createCore } from './core';
+import type { SessionStore } from './session';
+
+/* The Java service is played by `answer` here; its own behaviour is tested in services/core. */
 
 const ORIGIN = 'http://app.test';
+let core: Record<string, () => Response>;
+let calls: { route: string; body: unknown }[];
 let app: ReturnType<typeof createApp>;
+
+const json = (body: unknown, status = 200) => () => Response.json(body, { status });
+const down = () => {
+  throw new TypeError('fetch failed');
+};
+
+function memorySessions(): SessionStore {
+  const saved = new Map<string, unknown>();
+  return {
+    get: (id) => Promise.resolve(saved.get(id) ?? null),
+    set: (id, user) => Promise.resolve(void saved.set(id, user)),
+    delete: (id) => Promise.resolve(void saved.delete(id)),
+  };
+}
+
 beforeEach(() => {
-  app = createApp([ORIGIN]);
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  calls = [];
+  core = {
+    'GET /members/sari': json({ id: 'sari', name: 'Sari' }),
+    'GET /surveys': json([]),
+  };
+  const send = async (input: RequestInfo | URL) => {
+    const request = input as Request;
+    const { pathname, search } = new URL(request.url);
+    const route = `${request.method} ${pathname}${search}`;
+    calls.push({ route, body: request.body ? await request.json() : undefined });
+    return (core[route] ?? json({ code: 'NOT_FOUND' }, 404))();
+  };
+  app = createApp({ core: createCore('http://core.test', send), sessions: memorySessions(), origins: [ORIGIN] });
 });
 
 const call = (cookie: string, method: string, path: string, body?: unknown) =>
@@ -18,65 +53,92 @@ const cookieOf = (res: Response) => (res.headers.get('Set-Cookie') ?? '').split(
 
 async function loginMember(member = 'sari', next = '/en') {
   const res = await app.request('/api/web/login', { method: 'POST', headers: { Origin: ORIGIN }, body: new URLSearchParams({ member, next }) });
-  return { cookie: cookieOf(res), location: res.headers.get('Location') };
+  return { status: res.status, cookie: cookieOf(res), location: res.headers.get('Location') };
 }
-const loginAdmin = async (role: 'editor' | 'viewer') =>
-  cookieOf(await call('', 'POST', '/admin/login', { email: `${role}@jajak.test`, password: 'demo1234' }));
+async function loginAdmin(role: 'editor' | 'viewer') {
+  core['POST /admin-login'] = json({ email: `${role}@jajak.test`, name: 'X', role });
+  return cookieOf(await call('', 'POST', '/admin/login', { email: `${role}@jajak.test`, password: 'x' }));
+}
 
-const day = '/web/surveys/a-day-with-your-child';
-const complete = { childAge: 'preschool', city: 'bandung', breakfast: 'me', screens: 1, rested: 5 };
+const submit = 'POST /open-surveys/day/responses/sari/submit';
 
 describe('public site', () => {
   it('asks for a login before showing a survey', async () => {
-    expect((await call('', 'GET', day)).status).toBe(401);
+    expect((await call('', 'GET', '/web/surveys/day')).status).toBe(401);
   });
 
   it('refuses writes from another site', async () => {
     const { cookie } = await loginMember();
-    const res = await app.request(`/api${day}/submit`, { method: 'POST', headers: { Origin: 'http://evil.test', Cookie: cookie } });
+    const res = await app.request('/api/web/surveys/day/submit', { method: 'POST', headers: { Origin: 'http://evil.test', Cookie: cookie } });
     expect(res.status).toBe(403);
+    expect(calls.map((c) => c.route)).not.toContain(submit);
   });
 
   it.each(['https://evil.test', '//evil.test', '/\\evil.test', '/en/../..//evil.test'])('never redirects to %s', async (next) => {
     expect((await loginMember('sari', next)).location).toBe('/en');
   });
 
-  it('saves progress and returns it with the survey', async () => {
-    const { cookie } = await loginMember();
-    await call(cookie, 'PUT', `${day}/progress`, { answers: { childAge: 'baby' } });
-    const payload = (await (await call(cookie, 'GET', day)).json()) as SurveyPayload;
-    expect(payload).toMatchObject({ answers: { childAge: 'baby' }, state: 'in_progress', fullQuotaIds: ['surabaya'] });
+  it('only logs in the two demo members without a password', async () => {
+    expect((await loginMember('seed-1')).status).toBe(400);
   });
 
-  it('checks answers again on the server, in the member’s language', async () => {
+  it('answers for the member in the session, whatever the browser sends', async () => {
+    core[submit] = json({ state: 'completed' });
     const { cookie } = await loginMember();
-    const res = await call(cookie, 'POST', `${day}/submit`, { locale: 'id', answers: { ...complete, screens: 99 } });
+    const res = await call(cookie, 'POST', '/web/surveys/day/submit', { locale: 'en', answers: { a: 1 }, memberId: 'budi' });
+    expect(await res.json()).toEqual({ state: 'completed' });
+    expect(calls.at(-1)).toEqual({ route: submit, body: { answers: { a: 1 } } });
+  });
+
+  it('explains invalid answers in the member’s language', async () => {
+    core[submit] = json({ code: 'VALIDATION_FAILED', problems: { screens: { code: 'max', limit: 24 } } }, 422);
+    const { cookie } = await loginMember();
+    const res = await call(cookie, 'POST', '/web/surveys/day/submit', { locale: 'id', answers: {} });
     expect(res.status).toBe(422);
     expect(await res.json()).toEqual({ code: 'VALIDATION_FAILED', fieldErrors: { screens: 'Isi 24 atau kurang.' } });
   });
 
-  it('takes one response per member', async () => {
+  it('passes on that the member has already answered', async () => {
+    core[submit] = json({ code: 'ALREADY_RESPONDED' }, 409);
     const { cookie } = await loginMember();
-    const send = () => call(cookie, 'POST', `${day}/submit`, { locale: 'en', answers: complete });
-    expect(await (await send()).json()).toEqual({ state: 'completed' });
-    expect((await send()).status).toBe(409);
+    const res = await call(cookie, 'POST', '/web/surveys/day/submit', { locale: 'en', answers: {} });
+    expect([res.status, await res.json()]).toEqual([409, { code: 'ALREADY_RESPONDED' }]);
   });
 
-  it('screens out a group that is full', async () => {
+  it('forgets the session on logout', async () => {
     const { cookie } = await loginMember();
-    const res = await call(cookie, 'POST', `${day}/submit`, { locale: 'en', answers: { childAge: 'baby', city: 'surabaya' } });
-    expect(await res.json()).toEqual({ state: 'screened_out' });
+    expect(await (await call(cookie, 'GET', '/web/me')).json()).toEqual({ id: 'sari', name: 'Sari' });
+    await app.request('/api/web/logout', { method: 'POST', headers: { Origin: ORIGIN, Cookie: cookie }, body: new URLSearchParams({ next: '/id' }) });
+    expect(await (await call(cookie, 'GET', '/web/me')).json()).toBeNull();
+  });
+});
+
+describe('when the Java service is down', () => {
+  it('tries a read twice, then says to come back later', async () => {
+    core['GET /open-surveys'] = down;
+    const res = await call('', 'GET', '/web/surveys');
+    expect([res.status, await res.json()]).toEqual([503, { code: 'UNAVAILABLE' }]);
+    expect(calls).toHaveLength(2);
   });
 
-  it('never fills a quota past its limit', async () => {
-    const editor = await loginAdmin('editor');
-    const { quotas } = (await (await call(editor, 'GET', '/admin/surveys/day')).json()) as AdminSurvey;
-    expect(quotas.find((q) => q.id === 'surabaya')).toMatchObject({ cap: 12, completed: 12 });
-    expect(quotas.every((q) => q.completed <= q.cap)).toBe(true);
+  it('recovers when the second read works', async () => {
+    let tries = 0;
+    core['GET /open-surveys'] = () => (++tries === 1 ? down() : Response.json([]));
+    expect((await call('', 'GET', '/web/surveys')).status).toBe(200);
+  });
+
+  it('never repeats a write', async () => {
+    const { cookie } = await loginMember();
+    core[submit] = json({}, 500);
+    calls = [];
+    expect((await call(cookie, 'POST', '/web/surveys/day/submit', { locale: 'en', answers: {} })).status).toBe(503);
+    expect(calls).toHaveLength(1);
   });
 });
 
 describe('back office', () => {
+  const detail = (draft: unknown) => ({ survey: { id: 'day', title: { en: 'Day', id: 'Hari' } }, draft, revision: 7, hasUnpublishedChanges: true });
+
   it('needs a login, and an editor for changes', async () => {
     expect((await call('', 'GET', '/admin/surveys')).status).toBe(401);
     const viewer = await loginAdmin('viewer');
@@ -85,50 +147,40 @@ describe('back office', () => {
     expect((await call(viewer, 'POST', '/admin/surveys/day/publish')).status).toBe(403);
   });
 
-  it('does not accept a member session', async () => {
+  it('does not accept a member session, even under the admin cookie’s name', async () => {
     const { cookie } = await loginMember();
     expect((await call(cookie, 'GET', '/admin/surveys')).status).toBe(401);
+    expect((await call(cookie.replace('jajak_member', 'jajak_admin'), 'GET', '/admin/surveys')).status).toBe(401);
   });
 
-  it('publishes a new survey to the public site once it is complete', async () => {
+  it('publishes exactly the draft it checked', async () => {
     const editor = await loginAdmin('editor');
-    const created = (await (await call(editor, 'POST', '/admin/surveys', { title: 'Bath time' })).json()) as AdminSurvey;
-    const path = `/admin/surveys/${created.id}`;
-    expect((await call(editor, 'POST', `${path}/publish`)).status).toBe(422);
-
-    const text = { en: 'Bath time', id: 'Waktu mandi' };
-    const question = { id: 'q1', type: 'number', label: text, required: true };
-    const draft = { ...created.draft, title: text, summary: text, intro: text, pages: [{ id: 'p', questions: [question] }] };
-    expect((await call(editor, 'PUT', `${path}/draft`, draft)).status).toBe(200);
-    expect((await call(editor, 'POST', `${path}/publish`)).status).toBe(200);
-
-    const open = (await (await call('', 'GET', '/web/surveys')).json()) as SurveyListItem[];
-    expect(open.map((s) => s.slug)).toContain('bath-time');
+    core['GET /surveys/day'] = json(detail(day.draft));
+    core['POST /surveys/day/publish'] = json(detail(day.draft));
+    expect((await call(editor, 'POST', '/admin/surveys/day/publish')).status).toBe(200);
+    expect(calls.at(-1)).toEqual({ route: 'POST /surveys/day/publish', body: { revision: 7 } });
   });
 
-  it('keeps draft edits away from members until they are published', async () => {
+  it('doesn’t publish a survey with problems', async () => {
     const editor = await loginAdmin('editor');
-    const { draft } = (await (await call(editor, 'GET', '/admin/surveys/snack')).json()) as AdminSurvey;
-    const title = { en: 'New name', id: 'Nama baru' };
-    const saved = (await (await call(editor, 'PUT', '/admin/surveys/snack/draft', { ...draft, title })).json()) as AdminSurvey;
-    expect(saved.hasUnpublishedChanges).toBe(true);
-    const titles = async () => ((await (await call('', 'GET', '/web/surveys')).json()) as SurveyListItem[]).map((s) => s.title.en);
-    expect(await titles()).not.toContain('New name');
-    await call(editor, 'POST', '/admin/surveys/snack/publish');
-    expect(await titles()).toContain('New name');
+    core['GET /surveys/day'] = json(detail({ ...(day.draft as unknown as SurveyDraft), title: { en: 'Day', id: '' } }));
+    const res = await call(editor, 'POST', '/admin/surveys/day/publish');
+    expect(res.status).toBe(422);
+    expect(await res.json()).toEqual({ code: 'INVALID_SURVEY', problems: [{ message: 'Write the survey title in both languages.' }] });
+    expect(calls.map((c) => c.route)).not.toContain('POST /surveys/day/publish');
   });
 
-  it('pages and filters responses', async () => {
+  it('passes filters on to the Java service', async () => {
     const viewer = await loginAdmin('viewer');
-    const res = await call(viewer, 'GET', '/admin/surveys/day/responses?pageSize=5&quotaId=surabaya&state=completed');
-    const page = (await res.json()) as ResponsePage;
-    expect(page.total).toBe(12);
-    expect(page.items).toHaveLength(5);
+    core['GET /surveys/day/responses?page=2&pageSize=5&quotaId=surabaya'] = json({ total: 6, items: [] });
+    expect((await call(viewer, 'GET', '/admin/surveys/day/responses?page=2&pageSize=5&quotaId=surabaya')).status).toBe(200);
+    expect((await call(viewer, 'GET', '/admin/surveys/day/responses?pageSize=9999')).status).toBe(400);
   });
 
   it('exports text that spreadsheets will not run as a formula', async () => {
-    const { cookie } = await loginMember();
-    await call(cookie, 'POST', `${day}/submit`, { locale: 'en', answers: { ...complete, hardest: '=HYPERLINK("http://evil")' } });
+    const answers = { hardest: '=HYPERLINK("http://evil")' };
+    core['GET /surveys/day/responses'] = json({ total: 1, items: [{ id: 'R-1', respondent: 'Sari', version: 1, state: 'completed', answers, updatedAt: '' }] });
+    core['GET /surveys/day/versions/1'] = json(day.draft);
     const csv = await (await call(await loginAdmin('viewer'), 'GET', '/admin/surveys/day/responses.csv')).text();
     expect(csv).toContain(`"'=HYPERLINK(""http://evil"")"`);
   });

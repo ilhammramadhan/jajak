@@ -43,7 +43,6 @@ export interface Validation {
   max?: number;
   minLength?: number;
   maxLength?: number;
-  pattern?: string;
   minChoices?: number;
   maxChoices?: number;
 }
@@ -92,6 +91,27 @@ export interface SurveyVersion extends SurveyDraft {
   surveyId: string;
   version: number;
   publishedAt: string;
+}
+
+/** What's wrong with an answer, without wording: each side of the network can turn it into text. */
+export interface AnswerProblem {
+  code:
+    | 'pickOne'
+    | 'pickAny'
+    | 'fill'
+    | 'fillNumber'
+    | 'fillDate'
+    | 'notListed'
+    | 'notNumber'
+    | 'notDate'
+    | 'notText'
+    | 'min'
+    | 'max'
+    | 'minLength'
+    | 'maxLength'
+    | 'minChoices'
+    | 'maxChoices';
+  limit?: number;
 }
 
 export type FieldErrors = Record<string, string>;

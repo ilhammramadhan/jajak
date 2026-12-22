@@ -1,0 +1,144 @@
+{
+  "id": "snack",
+  "slug": "snack-box",
+  "draft": {
+    "title": {
+      "en": "What’s in the snack box?",
+      "id": "Isi kotak camilan"
+    },
+    "summary": {
+      "en": "What children really eat between meals.",
+      "id": "Apa yang sebenarnya dimakan anak di sela makan."
+    },
+    "minutes": 1,
+    "intro": {
+      "en": "Four quick questions about today’s snacks.",
+      "id": "Empat pertanyaan singkat tentang camilan hari ini."
+    },
+    "pages": [
+      {
+        "id": "today",
+        "title": {
+          "en": "Today’s snack",
+          "id": "Camilan hari ini"
+        },
+        "questions": [
+          {
+            "id": "snack",
+            "type": "single",
+            "required": true,
+            "label": {
+              "en": "What was your child’s main snack today?",
+              "id": "Apa camilan utama anak Anda hari ini?"
+            },
+            "options": [
+              {
+                "id": "fruit",
+                "label": {
+                  "en": "Fruit",
+                  "id": "Buah"
+                }
+              },
+              {
+                "id": "fried",
+                "label": {
+                  "en": "Fried snacks",
+                  "id": "Gorengan"
+                }
+              },
+              {
+                "id": "biscuit",
+                "label": {
+                  "en": "Biscuits or sweets",
+                  "id": "Biskuit atau permen"
+                }
+              },
+              {
+                "id": "none",
+                "label": {
+                  "en": "No snack today",
+                  "id": "Tidak ngemil"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chosenBy",
+            "type": "single",
+            "required": true,
+            "showIf": {
+              "question": "snack",
+              "op": "notEquals",
+              "value": "none"
+            },
+            "label": {
+              "en": "Who chose it?",
+              "id": "Siapa yang memilih camilannya?"
+            },
+            "options": [
+              {
+                "id": "child",
+                "label": {
+                  "en": "My child",
+                  "id": "Anak saya"
+                }
+              },
+              {
+                "id": "adult",
+                "label": {
+                  "en": "An adult",
+                  "id": "Orang dewasa"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opinion",
+        "title": {
+          "en": "Your view",
+          "id": "Pendapat Anda"
+        },
+        "questions": [
+          {
+            "id": "happy",
+            "type": "rating",
+            "required": true,
+            "label": {
+              "en": "How happy are you with what your child snacks on?",
+              "id": "Seberapa puas Anda dengan camilan anak?"
+            },
+            "validation": {
+              "min": 1,
+              "max": 5
+            },
+            "scaleLabels": {
+              "low": {
+                "en": "not happy",
+                "id": "tidak puas"
+              },
+              "high": {
+                "en": "very happy",
+                "id": "sangat puas"
+              }
+            }
+          },
+          {
+            "id": "favourite",
+            "type": "shortText",
+            "required": false,
+            "label": {
+              "en": "Which snack do they always ask for?",
+              "id": "Camilan apa yang selalu diminta anak?"
+            },
+            "validation": {
+              "maxLength": 80
+            }
+          }
+        ]
+      }
+    ],
+    "quotas": []
+  }
+}

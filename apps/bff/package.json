@@ -5,13 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "start": "tsx src/server.ts"
+    "start": "tsx src/server.ts",
+    "generate": "openapi-typescript ../../services/core/openapi.json -o src/core-api.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2",
     "@jajak/survey-schema": "workspace:*",
     "hono": "^4",
+    "openapi-fetch": "^0.17.0",
+    "pg": "^8.23.1",
     "tsx": "^4",
     "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "openapi-typescript": "^7.13.0"
   }
 }

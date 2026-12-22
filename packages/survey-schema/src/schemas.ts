@@ -32,7 +32,6 @@ const question = z.object({
       max: z.number().exactOptional(),
       minLength: z.number().exactOptional(),
       maxLength: z.number().exactOptional(),
-      pattern: z.string().exactOptional(),
       minChoices: z.number().exactOptional(),
       maxChoices: z.number().exactOptional(),
     })

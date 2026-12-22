@@ -1,0 +1,762 @@
+{
+  "components" : {
+    "schemas" : {
+      "AdminLogin" : {
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "password" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "email", "password" ],
+        "type" : "object"
+      },
+      "AdminUser" : {
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "role" : {
+            "enum" : [ "editor", "viewer" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "email", "name", "role" ],
+        "type" : "object"
+      },
+      "AnswersBody" : {
+        "properties" : {
+          "answers" : {
+            "additionalProperties" : { },
+            "type" : "object"
+          }
+        },
+        "required" : [ "answers" ],
+        "type" : "object"
+      },
+      "Member" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "name" ],
+        "type" : "object"
+      },
+      "NewSurvey" : {
+        "properties" : {
+          "draft" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "draft", "title" ],
+        "type" : "object"
+      },
+      "OpenSurvey" : {
+        "properties" : {
+          "minutes" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "state" : {
+            "enum" : [ "in_progress", "completed", "screened_out" ],
+            "type" : [ "string", "null" ]
+          },
+          "summary" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          },
+          "title" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          }
+        },
+        "required" : [ "minutes", "slug", "state", "summary", "title" ],
+        "type" : "object"
+      },
+      "OpenSurveyPage" : {
+        "properties" : {
+          "answers" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          },
+          "fullQuotaIds" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "state" : {
+            "enum" : [ "in_progress", "completed", "screened_out" ],
+            "type" : [ "string", "null" ]
+          },
+          "version" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          }
+        },
+        "required" : [ "answers", "fullQuotaIds", "slug", "state", "version" ],
+        "type" : "object"
+      },
+      "Progress" : {
+        "properties" : {
+          "fullQuotaIds" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "fullQuotaIds" ],
+        "type" : "object"
+      },
+      "Publish" : {
+        "properties" : {
+          "revision" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "revision" ],
+        "type" : "object"
+      },
+      "QuotaCount" : {
+        "properties" : {
+          "cap" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "completed" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "screenedOut" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "cap", "completed", "id", "label", "screenedOut" ],
+        "type" : "object"
+      },
+      "ResponsePage" : {
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ResponseRow"
+            },
+            "type" : "array"
+          },
+          "total" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "items", "total" ],
+        "type" : "object"
+      },
+      "ResponseRow" : {
+        "properties" : {
+          "answers" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "quotaLabels" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "respondent" : {
+            "type" : "string"
+          },
+          "state" : {
+            "enum" : [ "in_progress", "completed", "screened_out" ],
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "version" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "answers", "id", "quotaLabels", "respondent", "state", "updatedAt", "version" ],
+        "type" : "object"
+      },
+      "Submitted" : {
+        "properties" : {
+          "state" : {
+            "enum" : [ "in_progress", "completed", "screened_out" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "state" ],
+        "type" : "object"
+      },
+      "SurveyDetail" : {
+        "properties" : {
+          "draft" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          },
+          "hasUnpublishedChanges" : {
+            "type" : "boolean"
+          },
+          "revision" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "survey" : {
+            "$ref" : "#/components/schemas/SurveyRow"
+          }
+        },
+        "required" : [ "draft", "hasUnpublishedChanges", "revision", "survey" ],
+        "type" : "object"
+      },
+      "SurveyRow" : {
+        "properties" : {
+          "completed" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "quotas" : {
+            "items" : {
+              "$ref" : "#/components/schemas/QuotaCount"
+            },
+            "type" : "array"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "draft", "published", "closed" ],
+            "type" : "string"
+          },
+          "title" : {
+            "additionalProperties" : true,
+            "type" : "object"
+          },
+          "updatedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "version" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "completed", "id", "quotas", "slug", "status", "title", "updatedAt", "version" ],
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "title" : "OpenAPI definition",
+    "version" : "v0"
+  },
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/admin-login" : {
+      "post" : {
+        "operationId" : "logIn",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminLogin"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminUser"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      }
+    },
+    "/members/{id}" : {
+      "get" : {
+        "operationId" : "member",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Member"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      }
+    },
+    "/open-surveys" : {
+      "get" : {
+        "operationId" : "listOpenSurveys",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "memberId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/OpenSurvey"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "response-controller" ]
+      }
+    },
+    "/open-surveys/{slug}" : {
+      "get" : {
+        "operationId" : "getOpenSurvey",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "memberId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OpenSurveyPage"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "response-controller" ]
+      }
+    },
+    "/open-surveys/{slug}/responses/{memberId}" : {
+      "put" : {
+        "operationId" : "saveProgress",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "memberId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AnswersBody"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Progress"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "response-controller" ]
+      }
+    },
+    "/open-surveys/{slug}/responses/{memberId}/submit" : {
+      "post" : {
+        "operationId" : "submitResponse",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "memberId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AnswersBody"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Submitted"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "response-controller" ]
+      }
+    },
+    "/surveys" : {
+      "get" : {
+        "operationId" : "listSurveys",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/SurveyRow"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "survey-controller" ]
+      },
+      "post" : {
+        "operationId" : "createSurvey",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewSurvey"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SurveyDetail"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "survey-controller" ]
+      }
+    },
+    "/surveys/{id}" : {
+      "get" : {
+        "operationId" : "getSurvey",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SurveyDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "survey-controller" ]
+      }
+    },
+    "/surveys/{id}/close" : {
+      "post" : {
+        "operationId" : "closeSurvey",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SurveyDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "survey-controller" ]
+      }
+    },
+    "/surveys/{id}/draft" : {
+      "put" : {
+        "operationId" : "saveDraft",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : true,
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SurveyDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "survey-controller" ]
+      }
+    },
+    "/surveys/{id}/publish" : {
+      "post" : {
+        "operationId" : "publishSurvey",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Publish"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SurveyDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "survey-controller" ]
+      }
+    },
+    "/surveys/{id}/responses" : {
+      "get" : {
+        "operationId" : "listResponses",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "state",
+          "required" : false,
+          "schema" : {
+            "enum" : [ "in_progress", "completed", "screened_out" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "quotaId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "pageSize",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResponsePage"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "response-controller" ]
+      }
+    },
+    "/surveys/{id}/versions/{version}" : {
+      "get" : {
+        "operationId" : "getVersion",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "version",
+          "required" : true,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : true,
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "survey-controller" ]
+      }
+    }
+  },
+  "servers" : [ ]
+}

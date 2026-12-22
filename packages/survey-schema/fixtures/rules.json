@@ -1,0 +1,1468 @@
+{
+ "conditions": [
+  {
+   "condition": {
+    "question": "s",
+    "op": "equals",
+    "value": "a"
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "s",
+    "op": "equals",
+    "value": "b"
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "s",
+    "op": "notEquals",
+    "value": "b"
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "s",
+    "op": "in",
+    "value": [
+     "b",
+     "a"
+    ]
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "s",
+    "op": "notIn",
+    "value": [
+     "b",
+     "a"
+    ]
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "m",
+    "op": "equals",
+    "value": "b"
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "m",
+    "op": "notEquals",
+    "value": "b"
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "m",
+    "op": "in",
+    "value": [
+     "c",
+     "a"
+    ]
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "m",
+    "op": "notIn",
+    "value": [
+     "c"
+    ]
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "equals",
+    "value": 5
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "equals",
+    "value": 5.0
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "equals",
+    "value": "5"
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "gt",
+    "value": 5
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "gte",
+    "value": 5
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "lt",
+    "value": 5
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "lte",
+    "value": 5
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "n",
+    "op": "gt",
+    "value": 4.5
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "s",
+    "op": "gt",
+    "value": 1
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "empty",
+    "op": "answered"
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "none",
+    "op": "answered"
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "missing",
+    "op": "notAnswered"
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "question": "missing",
+    "op": "notEquals",
+    "value": "a"
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "question": "s",
+    "op": "equals"
+   },
+   "expected": false
+  },
+  {
+   "condition": {
+    "all": [
+     {
+      "question": "s",
+      "op": "answered"
+     },
+     {
+      "not": {
+       "question": "n",
+       "op": "gt",
+       "value": 9
+      }
+     }
+    ]
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "any": [
+     {
+      "question": "n",
+      "op": "gt",
+      "value": 9
+     },
+     {
+      "question": "s",
+      "op": "equals",
+      "value": "a"
+     }
+    ]
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "all": []
+   },
+   "expected": true
+  },
+  {
+   "condition": {
+    "any": []
+   },
+   "expected": false
+  }
+ ],
+ "conditionAnswers": {
+  "n": 5,
+  "s": "a",
+  "m": [
+   "a",
+   "b"
+  ],
+  "empty": "",
+  "none": []
+ },
+ "surveys": {
+  "branching": {
+   "surveyId": "s",
+   "version": 1,
+   "title": {
+    "en": "s",
+    "id": "s"
+   },
+   "summary": {
+    "en": "s",
+    "id": "s"
+   },
+   "intro": {
+    "en": "s",
+    "id": "s"
+   },
+   "minutes": 1,
+   "publishedAt": "2026-01-01T00:00:00Z",
+   "pages": [
+    {
+     "id": "p",
+     "questions": [
+      {
+       "id": "first",
+       "type": "single",
+       "label": {
+        "en": "first",
+        "id": "first"
+       },
+       "required": true,
+       "options": [
+        {
+         "id": "a",
+         "label": {
+          "en": "a",
+          "id": "a"
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "b",
+          "id": "b"
+         }
+        },
+        {
+         "id": "c",
+         "label": {
+          "en": "c",
+          "id": "c"
+         }
+        }
+       ]
+      },
+      {
+       "id": "second",
+       "type": "single",
+       "label": {
+        "en": "second",
+        "id": "second"
+       },
+       "required": true,
+       "options": [
+        {
+         "id": "a",
+         "label": {
+          "en": "a",
+          "id": "a"
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "b",
+          "id": "b"
+         }
+        },
+        {
+         "id": "c",
+         "label": {
+          "en": "c",
+          "id": "c"
+         }
+        }
+       ],
+       "showIf": {
+        "question": "first",
+        "op": "equals",
+        "value": "a"
+       }
+      },
+      {
+       "id": "third",
+       "type": "shortText",
+       "label": {
+        "en": "third",
+        "id": "third"
+       },
+       "required": true,
+       "showIf": {
+        "question": "second",
+        "op": "equals",
+        "value": "b"
+       }
+      },
+      {
+       "id": "last",
+       "type": "number",
+       "label": {
+        "en": "last",
+        "id": "last"
+       },
+       "required": true,
+       "validation": {
+        "min": 0,
+        "max": 10
+       }
+      }
+     ]
+    }
+   ],
+   "quotas": [
+    {
+     "id": "qa",
+     "label": "qa",
+     "cap": 1,
+     "whenFull": "screenOut",
+     "match": {
+      "question": "first",
+      "op": "equals",
+      "value": "a"
+     }
+    },
+    {
+     "id": "qb",
+     "label": "qb",
+     "cap": 1,
+     "whenFull": "screenOut",
+     "match": {
+      "question": "second",
+      "op": "equals",
+      "value": "b"
+     }
+    }
+   ]
+  },
+  "types": {
+   "surveyId": "s",
+   "version": 1,
+   "title": {
+    "en": "s",
+    "id": "s"
+   },
+   "summary": {
+    "en": "s",
+    "id": "s"
+   },
+   "intro": {
+    "en": "s",
+    "id": "s"
+   },
+   "minutes": 1,
+   "publishedAt": "2026-01-01T00:00:00Z",
+   "pages": [
+    {
+     "id": "p",
+     "questions": [
+      {
+       "id": "single",
+       "type": "single",
+       "label": {
+        "en": "single",
+        "id": "single"
+       },
+       "required": false,
+       "options": [
+        {
+         "id": "a",
+         "label": {
+          "en": "a",
+          "id": "a"
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "b",
+          "id": "b"
+         }
+        },
+        {
+         "id": "c",
+         "label": {
+          "en": "c",
+          "id": "c"
+         }
+        }
+       ]
+      },
+      {
+       "id": "multiple",
+       "type": "multiple",
+       "label": {
+        "en": "multiple",
+        "id": "multiple"
+       },
+       "required": false,
+       "options": [
+        {
+         "id": "a",
+         "label": {
+          "en": "a",
+          "id": "a"
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "b",
+          "id": "b"
+         }
+        },
+        {
+         "id": "c",
+         "label": {
+          "en": "c",
+          "id": "c"
+         }
+        }
+       ],
+       "validation": {
+        "minChoices": 2,
+        "maxChoices": 2
+       }
+      },
+      {
+       "id": "text",
+       "type": "shortText",
+       "label": {
+        "en": "text",
+        "id": "text"
+       },
+       "required": false,
+       "validation": {
+        "minLength": 2,
+        "maxLength": 4
+       }
+      },
+      {
+       "id": "number",
+       "type": "number",
+       "label": {
+        "en": "number",
+        "id": "number"
+       },
+       "required": false,
+       "validation": {
+        "min": -1,
+        "max": 2.5
+       }
+      },
+      {
+       "id": "date",
+       "type": "date",
+       "label": {
+        "en": "date",
+        "id": "date"
+       },
+       "required": false
+      },
+      {
+       "id": "rating",
+       "type": "rating",
+       "label": {
+        "en": "rating",
+        "id": "rating"
+       },
+       "required": false,
+       "validation": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    }
+   ],
+   "quotas": []
+  },
+  "required": {
+   "surveyId": "s",
+   "version": 1,
+   "title": {
+    "en": "s",
+    "id": "s"
+   },
+   "summary": {
+    "en": "s",
+    "id": "s"
+   },
+   "intro": {
+    "en": "s",
+    "id": "s"
+   },
+   "minutes": 1,
+   "publishedAt": "2026-01-01T00:00:00Z",
+   "pages": [
+    {
+     "id": "p",
+     "questions": [
+      {
+       "id": "single",
+       "type": "single",
+       "label": {
+        "en": "single",
+        "id": "single"
+       },
+       "required": true,
+       "options": [
+        {
+         "id": "a",
+         "label": {
+          "en": "a",
+          "id": "a"
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "b",
+          "id": "b"
+         }
+        },
+        {
+         "id": "c",
+         "label": {
+          "en": "c",
+          "id": "c"
+         }
+        }
+       ]
+      },
+      {
+       "id": "dropdown",
+       "type": "dropdown",
+       "label": {
+        "en": "dropdown",
+        "id": "dropdown"
+       },
+       "required": true,
+       "options": [
+        {
+         "id": "a",
+         "label": {
+          "en": "a",
+          "id": "a"
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "b",
+          "id": "b"
+         }
+        },
+        {
+         "id": "c",
+         "label": {
+          "en": "c",
+          "id": "c"
+         }
+        }
+       ]
+      },
+      {
+       "id": "rating",
+       "type": "rating",
+       "label": {
+        "en": "rating",
+        "id": "rating"
+       },
+       "required": true
+      },
+      {
+       "id": "multiple",
+       "type": "multiple",
+       "label": {
+        "en": "multiple",
+        "id": "multiple"
+       },
+       "required": true,
+       "options": [
+        {
+         "id": "a",
+         "label": {
+          "en": "a",
+          "id": "a"
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "b",
+          "id": "b"
+         }
+        },
+        {
+         "id": "c",
+         "label": {
+          "en": "c",
+          "id": "c"
+         }
+        }
+       ]
+      },
+      {
+       "id": "number",
+       "type": "number",
+       "label": {
+        "en": "number",
+        "id": "number"
+       },
+       "required": true
+      },
+      {
+       "id": "date",
+       "type": "date",
+       "label": {
+        "en": "date",
+        "id": "date"
+       },
+       "required": true
+      },
+      {
+       "id": "shortText",
+       "type": "shortText",
+       "label": {
+        "en": "shortText",
+        "id": "shortText"
+       },
+       "required": true
+      },
+      {
+       "id": "longText",
+       "type": "longText",
+       "label": {
+        "en": "longText",
+        "id": "longText"
+       },
+       "required": true
+      }
+     ]
+    }
+   ],
+   "quotas": []
+  }
+ },
+ "cases": [
+  {
+   "name": "nothing answered yet",
+   "survey": "branching",
+   "answers": {},
+   "visible": [
+    "first",
+    "last"
+   ],
+   "kept": {},
+   "quotas": [],
+   "problems": {
+    "first": {
+     "code": "pickOne"
+    },
+    "last": {
+     "code": "fillNumber"
+    }
+   }
+  },
+  {
+   "name": "a branch opens",
+   "survey": "branching",
+   "answers": {
+    "first": "a",
+    "second": "b",
+    "third": "x",
+    "last": 0
+   },
+   "visible": [
+    "first",
+    "second",
+    "third",
+    "last"
+   ],
+   "kept": {
+    "first": "a",
+    "second": "b",
+    "third": "x",
+    "last": 0
+   },
+   "quotas": [
+    "qa",
+    "qb"
+   ],
+   "problems": {}
+  },
+  {
+   "name": "a stale answer to a hidden question is dropped and reveals nothing",
+   "survey": "branching",
+   "answers": {
+    "first": "c",
+    "second": "b",
+    "third": "old",
+    "last": 3
+   },
+   "visible": [
+    "first",
+    "last"
+   ],
+   "kept": {
+    "first": "c",
+    "last": 3
+   },
+   "quotas": [],
+   "problems": {}
+  },
+  {
+   "name": "answers to unknown questions are dropped",
+   "survey": "branching",
+   "answers": {
+    "first": "c",
+    "last": 1,
+    "extra": "x"
+   },
+   "visible": [
+    "first",
+    "last"
+   ],
+   "kept": {
+    "first": "c",
+    "last": 1
+   },
+   "quotas": [],
+   "problems": {}
+  },
+  {
+   "name": "a number out of range",
+   "survey": "branching",
+   "answers": {
+    "first": "c",
+    "last": 11
+   },
+   "visible": [
+    "first",
+    "last"
+   ],
+   "kept": {
+    "first": "c",
+    "last": 11
+   },
+   "quotas": [],
+   "problems": {
+    "last": {
+     "code": "max",
+     "limit": 10
+    }
+   }
+  },
+  {
+   "name": "every required message",
+   "survey": "required",
+   "answers": {},
+   "visible": [
+    "single",
+    "dropdown",
+    "rating",
+    "multiple",
+    "number",
+    "date",
+    "shortText",
+    "longText"
+   ],
+   "kept": {},
+   "quotas": [],
+   "problems": {
+    "single": {
+     "code": "pickOne"
+    },
+    "dropdown": {
+     "code": "pickOne"
+    },
+    "rating": {
+     "code": "pickOne"
+    },
+    "multiple": {
+     "code": "pickAny"
+    },
+    "number": {
+     "code": "fillNumber"
+    },
+    "date": {
+     "code": "fillDate"
+    },
+    "shortText": {
+     "code": "fill"
+    },
+    "longText": {
+     "code": "fill"
+    }
+   }
+  },
+  {
+   "name": "spaces are not an answer, not even the non-breaking kind",
+   "survey": "required",
+   "answers": {
+    "single": "a",
+    "dropdown": "b",
+    "rating": 4,
+    "multiple": [
+     "c"
+    ],
+    "number": 1,
+    "date": "2026-01-31",
+    "shortText": "  ﻿\t",
+    "longText": "x"
+   },
+   "visible": [
+    "single",
+    "dropdown",
+    "rating",
+    "multiple",
+    "number",
+    "date",
+    "shortText",
+    "longText"
+   ],
+   "kept": {
+    "single": "a",
+    "dropdown": "b",
+    "rating": 4,
+    "multiple": [
+     "c"
+    ],
+    "number": 1,
+    "date": "2026-01-31",
+    "longText": "x"
+   },
+   "quotas": [],
+   "problems": {
+    "shortText": {
+     "code": "fill"
+    }
+   }
+  },
+  {
+   "name": "all optional and empty",
+   "survey": "types",
+   "answers": {},
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {},
+   "quotas": [],
+   "problems": {}
+  },
+  {
+   "name": "an option that does not exist",
+   "survey": "types",
+   "answers": {
+    "single": "zzz"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "single": "zzz"
+   },
+   "quotas": [],
+   "problems": {
+    "single": {
+     "code": "notListed"
+    }
+   }
+  },
+  {
+   "name": "a list where one answer is expected",
+   "survey": "types",
+   "answers": {
+    "single": [
+     "a"
+    ]
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "single": [
+     "a"
+    ]
+   },
+   "quotas": [],
+   "problems": {
+    "single": {
+     "code": "notListed"
+    }
+   }
+  },
+  {
+   "name": "a number where an option is expected",
+   "survey": "types",
+   "answers": {
+    "single": 1
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "single": 1
+   },
+   "quotas": [],
+   "problems": {
+    "single": {
+     "code": "notListed"
+    }
+   }
+  },
+  {
+   "name": "too few choices",
+   "survey": "types",
+   "answers": {
+    "multiple": [
+     "a"
+    ]
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "multiple": [
+     "a"
+    ]
+   },
+   "quotas": [],
+   "problems": {
+    "multiple": {
+     "code": "minChoices",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "name": "the right number of choices",
+   "survey": "types",
+   "answers": {
+    "multiple": [
+     "a",
+     "c"
+    ]
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "multiple": [
+     "a",
+     "c"
+    ]
+   },
+   "quotas": [],
+   "problems": {}
+  },
+  {
+   "name": "too many choices",
+   "survey": "types",
+   "answers": {
+    "multiple": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "multiple": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "quotas": [],
+   "problems": {
+    "multiple": {
+     "code": "maxChoices",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "name": "the same choice twice",
+   "survey": "types",
+   "answers": {
+    "multiple": [
+     "a",
+     "a"
+    ]
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "multiple": [
+     "a",
+     "a"
+    ]
+   },
+   "quotas": [],
+   "problems": {
+    "multiple": {
+     "code": "notListed"
+    }
+   }
+  },
+  {
+   "name": "text instead of a list",
+   "survey": "types",
+   "answers": {
+    "multiple": "a"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "multiple": "a"
+   },
+   "quotas": [],
+   "problems": {
+    "multiple": {
+     "code": "notListed"
+    }
+   }
+  },
+  {
+   "name": "text too short once trimmed",
+   "survey": "types",
+   "answers": {
+    "text": " a "
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "text": " a "
+   },
+   "quotas": [],
+   "problems": {
+    "text": {
+     "code": "minLength",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "name": "text at the limit",
+   "survey": "types",
+   "answers": {
+    "text": "abcd"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "text": "abcd"
+   },
+   "quotas": [],
+   "problems": {}
+  },
+  {
+   "name": "text too long, spaces included",
+   "survey": "types",
+   "answers": {
+    "text": "abc  "
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "text": "abc  "
+   },
+   "quotas": [],
+   "problems": {
+    "text": {
+     "code": "maxLength",
+     "limit": 4
+    }
+   }
+  },
+  {
+   "name": "an emoji counts as two characters",
+   "survey": "types",
+   "answers": {
+    "text": "ab😀c"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "text": "ab😀c"
+   },
+   "quotas": [],
+   "problems": {
+    "text": {
+     "code": "maxLength",
+     "limit": 4
+    }
+   }
+  },
+  {
+   "name": "a number where text is expected",
+   "survey": "types",
+   "answers": {
+    "text": 12
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "text": 12
+   },
+   "quotas": [],
+   "problems": {
+    "text": {
+     "code": "notText"
+    }
+   }
+  },
+  {
+   "name": "a number sent as text",
+   "survey": "types",
+   "answers": {
+    "number": "2"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "number": "2"
+   },
+   "quotas": [],
+   "problems": {
+    "number": {
+     "code": "notNumber"
+    }
+   }
+  },
+  {
+   "name": "a decimal at the limit",
+   "survey": "types",
+   "answers": {
+    "number": 2.5
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "number": 2.5
+   },
+   "quotas": [],
+   "problems": {}
+  },
+  {
+   "name": "below the minimum",
+   "survey": "types",
+   "answers": {
+    "number": -2
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "number": -2
+   },
+   "quotas": [],
+   "problems": {
+    "number": {
+     "code": "min",
+     "limit": -1
+    }
+   }
+  },
+  {
+   "name": "above a decimal maximum",
+   "survey": "types",
+   "answers": {
+    "number": 3
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "number": 3
+   },
+   "quotas": [],
+   "problems": {
+    "number": {
+     "code": "max",
+     "limit": 2.5
+    }
+   }
+  },
+  {
+   "name": "a real leap day",
+   "survey": "types",
+   "answers": {
+    "date": "2028-02-29"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "date": "2028-02-29"
+   },
+   "quotas": [],
+   "problems": {}
+  },
+  {
+   "name": "a day that does not exist",
+   "survey": "types",
+   "answers": {
+    "date": "2026-02-30"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "date": "2026-02-30"
+   },
+   "quotas": [],
+   "problems": {
+    "date": {
+     "code": "notDate"
+    }
+   }
+  },
+  {
+   "name": "a date in another format",
+   "survey": "types",
+   "answers": {
+    "date": "31/01/2026"
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "date": "31/01/2026"
+   },
+   "quotas": [],
+   "problems": {
+    "date": {
+     "code": "notDate"
+    }
+   }
+  },
+  {
+   "name": "a fractional rating",
+   "survey": "types",
+   "answers": {
+    "rating": 2.5
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "rating": 2.5
+   },
+   "quotas": [],
+   "problems": {
+    "rating": {
+     "code": "notListed"
+    }
+   }
+  },
+  {
+   "name": "a rating off the scale",
+   "survey": "types",
+   "answers": {
+    "rating": 6
+   },
+   "visible": [
+    "single",
+    "multiple",
+    "text",
+    "number",
+    "date",
+    "rating"
+   ],
+   "kept": {
+    "rating": 6
+   },
+   "quotas": [],
+   "problems": {
+    "rating": {
+     "code": "max",
+     "limit": 5
+    }
+   }
+  }
+ ]
+}

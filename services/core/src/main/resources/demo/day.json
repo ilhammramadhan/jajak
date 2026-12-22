@@ -1,0 +1,436 @@
+{
+  "id": "day",
+  "slug": "a-day-with-your-child",
+  "draft": {
+    "title": {
+      "en": "A day with your child",
+      "id": "Sehari bersama anak"
+    },
+    "summary": {
+      "en": "Meals, sleep, screens and how you are holding up.",
+      "id": "Soal makan, tidur, gawai, dan kabar Anda sendiri."
+    },
+    "minutes": 3,
+    "intro": {
+      "en": "Tell us what an ordinary day looks like at home. Think of your youngest child when you answer.",
+      "id": "Ceritakan hari yang biasa di rumah Anda. Jawab dengan membayangkan anak bungsu Anda."
+    },
+    "pages": [
+      {
+        "id": "child",
+        "title": {
+          "en": "Your family",
+          "id": "Keluarga Anda"
+        },
+        "questions": [
+          {
+            "id": "childAge",
+            "type": "single",
+            "required": true,
+            "label": {
+              "en": "How old is your youngest child?",
+              "id": "Berapa usia anak bungsu Anda?"
+            },
+            "options": [
+              {
+                "id": "baby",
+                "label": {
+                  "en": "Under 1 year",
+                  "id": "Di bawah 1 tahun"
+                }
+              },
+              {
+                "id": "toddler",
+                "label": {
+                  "en": "1 to 3 years",
+                  "id": "1–3 tahun"
+                }
+              },
+              {
+                "id": "preschool",
+                "label": {
+                  "en": "4 to 6 years",
+                  "id": "4–6 tahun"
+                }
+              },
+              {
+                "id": "school",
+                "label": {
+                  "en": "7 to 12 years",
+                  "id": "7–12 tahun"
+                }
+              }
+            ]
+          },
+          {
+            "id": "city",
+            "type": "dropdown",
+            "required": true,
+            "label": {
+              "en": "Where do you live?",
+              "id": "Anda tinggal di mana?"
+            },
+            "options": [
+              {
+                "id": "jakarta",
+                "label": {
+                  "en": "Jakarta",
+                  "id": "Jakarta"
+                }
+              },
+              {
+                "id": "bandung",
+                "label": {
+                  "en": "Bandung",
+                  "id": "Bandung"
+                }
+              },
+              {
+                "id": "surabaya",
+                "label": {
+                  "en": "Surabaya",
+                  "id": "Surabaya"
+                }
+              },
+              {
+                "id": "medan",
+                "label": {
+                  "en": "Medan",
+                  "id": "Medan"
+                }
+              },
+              {
+                "id": "makassar",
+                "label": {
+                  "en": "Makassar",
+                  "id": "Makassar"
+                }
+              },
+              {
+                "id": "other",
+                "label": {
+                  "en": "Somewhere else",
+                  "id": "Kota atau daerah lain"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "meals",
+        "title": {
+          "en": "Meals",
+          "id": "Makan"
+        },
+        "questions": [
+          {
+            "id": "milk",
+            "type": "multiple",
+            "required": true,
+            "showIf": {
+              "question": "childAge",
+              "op": "in",
+              "value": [
+                "baby",
+                "toddler"
+              ]
+            },
+            "label": {
+              "en": "What does your child eat or drink on a usual day?",
+              "id": "Apa yang biasa dimakan atau diminum anak dalam sehari?"
+            },
+            "options": [
+              {
+                "id": "breast",
+                "label": {
+                  "en": "Breast milk",
+                  "id": "ASI"
+                }
+              },
+              {
+                "id": "formula",
+                "label": {
+                  "en": "Formula",
+                  "id": "Susu formula"
+                }
+              },
+              {
+                "id": "solids",
+                "label": {
+                  "en": "Solid food",
+                  "id": "Makanan padat atau MPASI"
+                }
+              }
+            ]
+          },
+          {
+            "id": "solidsAge",
+            "type": "number",
+            "required": true,
+            "showIf": {
+              "question": "milk",
+              "op": "equals",
+              "value": "solids"
+            },
+            "label": {
+              "en": "At how many months did they start solid food?",
+              "id": "Mulai makan makanan padat di usia berapa bulan?"
+            },
+            "validation": {
+              "min": 1,
+              "max": 36
+            },
+            "unit": "month"
+          },
+          {
+            "id": "breakfast",
+            "type": "single",
+            "required": true,
+            "showIf": {
+              "question": "childAge",
+              "op": "in",
+              "value": [
+                "preschool",
+                "school"
+              ]
+            },
+            "label": {
+              "en": "Who usually makes breakfast?",
+              "id": "Siapa yang biasanya menyiapkan sarapan?"
+            },
+            "options": [
+              {
+                "id": "me",
+                "label": {
+                  "en": "I do",
+                  "id": "Saya sendiri"
+                }
+              },
+              {
+                "id": "partner",
+                "label": {
+                  "en": "My partner",
+                  "id": "Pasangan saya"
+                }
+              },
+              {
+                "id": "family",
+                "label": {
+                  "en": "Another relative",
+                  "id": "Anggota keluarga lain"
+                }
+              },
+              {
+                "id": "buy",
+                "label": {
+                  "en": "We buy it",
+                  "id": "Beli di luar"
+                }
+              },
+              {
+                "id": "skip",
+                "label": {
+                  "en": "We often skip it",
+                  "id": "Sering tidak sarapan"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rest",
+        "title": {
+          "en": "Sleep and screens",
+          "id": "Tidur dan gawai"
+        },
+        "questions": [
+          {
+            "id": "wakes",
+            "type": "number",
+            "required": true,
+            "showIf": {
+              "question": "childAge",
+              "op": "in",
+              "value": [
+                "baby",
+                "toddler"
+              ]
+            },
+            "label": {
+              "en": "How many times did your child wake up last night?",
+              "id": "Semalam anak terbangun berapa kali?"
+            },
+            "help": {
+              "en": "Enter 0 if they slept through.",
+              "id": "Isi 0 kalau tidurnya nyenyak sampai pagi."
+            },
+            "validation": {
+              "min": 0,
+              "max": 20
+            }
+          },
+          {
+            "id": "screens",
+            "type": "number",
+            "required": true,
+            "showIf": {
+              "question": "childAge",
+              "op": "in",
+              "value": [
+                "preschool",
+                "school"
+              ]
+            },
+            "label": {
+              "en": "How many hours of screen time did they have yesterday?",
+              "id": "Kemarin anak menatap layar berapa jam?"
+            },
+            "help": {
+              "en": "Phone, tablet and TV together. Round to the nearest hour.",
+              "id": "Gabungkan HP, tablet, dan TV. Bulatkan ke jam terdekat."
+            },
+            "validation": {
+              "min": 0,
+              "max": 24
+            },
+            "unit": "hour"
+          }
+        ]
+      },
+      {
+        "id": "school",
+        "title": {
+          "en": "Getting to school",
+          "id": "Berangkat sekolah"
+        },
+        "questions": [
+          {
+            "id": "travel",
+            "type": "single",
+            "required": true,
+            "showIf": {
+              "question": "childAge",
+              "op": "in",
+              "value": [
+                "school"
+              ]
+            },
+            "label": {
+              "en": "How does your child get to school?",
+              "id": "Anak berangkat sekolah naik apa?"
+            },
+            "options": [
+              {
+                "id": "walk",
+                "label": {
+                  "en": "Walking or cycling",
+                  "id": "Jalan kaki atau bersepeda"
+                }
+              },
+              {
+                "id": "motorbike",
+                "label": {
+                  "en": "Motorbike",
+                  "id": "Motor"
+                }
+              },
+              {
+                "id": "car",
+                "label": {
+                  "en": "Car",
+                  "id": "Mobil"
+                }
+              },
+              {
+                "id": "shuttle",
+                "label": {
+                  "en": "School shuttle or public transport",
+                  "id": "Jemputan atau angkutan umum"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "you",
+        "title": {
+          "en": "And you?",
+          "id": "Kalau Anda sendiri?"
+        },
+        "questions": [
+          {
+            "id": "rested",
+            "type": "rating",
+            "required": true,
+            "label": {
+              "en": "How rested do you feel this week?",
+              "id": "Minggu ini, seberapa cukup istirahat Anda?"
+            },
+            "validation": {
+              "min": 1,
+              "max": 10
+            },
+            "scaleLabels": {
+              "low": {
+                "en": "worn out",
+                "id": "lelah sekali"
+              },
+              "high": {
+                "en": "well rested",
+                "id": "segar"
+              }
+            }
+          },
+          {
+            "id": "checkup",
+            "type": "date",
+            "required": false,
+            "label": {
+              "en": "When was your child’s last health check?",
+              "id": "Kapan terakhir kali anak periksa kesehatan?"
+            }
+          },
+          {
+            "id": "hardest",
+            "type": "longText",
+            "required": false,
+            "label": {
+              "en": "What is the hardest part of the day?",
+              "id": "Bagian mana yang paling berat dalam sehari?"
+            },
+            "validation": {
+              "maxLength": 500
+            }
+          }
+        ]
+      }
+    ],
+    "quotas": [
+      {
+        "id": "jakarta",
+        "label": "Jakarta",
+        "cap": 40,
+        "whenFull": "screenOut",
+        "match": {
+          "question": "city",
+          "op": "equals",
+          "value": "jakarta"
+        }
+      },
+      {
+        "id": "surabaya",
+        "label": "Surabaya",
+        "cap": 12,
+        "whenFull": "screenOut",
+        "match": {
+          "question": "city",
+          "op": "equals",
+          "value": "surabaya"
+        }
+      }
+    ]
+  }
+}

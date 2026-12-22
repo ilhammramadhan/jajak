@@ -1,5 +1,5 @@
 import { isAnswered, visibleQuestions } from './engine';
-import type { Answer, Answers, FieldErrors, Locale, Question, SurveyVersion } from './types';
+import type { Answer, AnswerProblem, Answers, FieldErrors, Locale, Question, SurveyVersion } from './types';
 
 type Message = Record<Locale, (n: number) => string>;
 
@@ -25,7 +25,6 @@ const messages = {
     en: (n) => `Shorten this to ${plural(n, 'character', 'characters')} or fewer.`,
     id: (n) => `Persingkat jadi maksimal ${String(n)} karakter.`,
   },
-  pattern: { en: () => 'Check the format of this answer.', id: () => 'Periksa format jawaban ini.' },
   minChoices: {
     en: (n) => `Choose at least ${plural(n, 'answer', 'answers')}.`,
     id: (n) => `Pilih minimal ${String(n)} jawaban.`,
@@ -34,25 +33,23 @@ const messages = {
     en: (n) => `Choose up to ${plural(n, 'answer', 'answers')}.`,
     id: (n) => `Pilih maksimal ${String(n)} jawaban.`,
   },
-} satisfies Record<string, Message>;
+} satisfies Record<AnswerProblem['code'], Message>;
 
-type Problem = [code: keyof typeof messages, n?: number];
-
-function requiredProblem(question: Question): Problem {
+function requiredProblem(question: Question): AnswerProblem {
   switch (question.type) {
     case 'single':
     case 'dropdown':
     case 'rating':
-      return ['pickOne'];
+      return { code: 'pickOne' };
     case 'multiple':
-      return ['pickAny'];
+      return { code: 'pickAny' };
     case 'number':
-      return ['fillNumber'];
+      return { code: 'fillNumber' };
     case 'date':
-      return ['fillDate'];
+      return { code: 'fillDate' };
     case 'shortText':
     case 'longText':
-      return ['fill'];
+      return { code: 'fill' };
   }
 }
 
@@ -62,7 +59,7 @@ function isRealDate(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
-function findProblem(question: Question, answer: Answer | undefined): Problem | undefined {
+function findProblem(question: Question, answer: Answer | undefined): AnswerProblem | undefined {
   if (!isAnswered(answer)) return question.required ? requiredProblem(question) : undefined;
 
   const rules = question.validation ?? {};
@@ -71,42 +68,43 @@ function findProblem(question: Question, answer: Answer | undefined): Problem | 
   switch (question.type) {
     case 'single':
     case 'dropdown':
-      return typeof answer === 'string' && isOption(answer) ? undefined : ['notListed'];
+      return typeof answer === 'string' && isOption(answer) ? undefined : { code: 'notListed' };
 
     case 'multiple':
-      if (!Array.isArray(answer) || !answer.every(isOption)) return ['notListed'];
-      if (new Set(answer).size !== answer.length) return ['notListed'];
-      if (rules.minChoices !== undefined && answer.length < rules.minChoices) return ['minChoices', rules.minChoices];
-      if (rules.maxChoices !== undefined && answer.length > rules.maxChoices) return ['maxChoices', rules.maxChoices];
+      if (!Array.isArray(answer) || !answer.every(isOption)) return { code: 'notListed' };
+      if (new Set(answer).size !== answer.length) return { code: 'notListed' };
+      if (rules.minChoices !== undefined && answer.length < rules.minChoices) return { code: 'minChoices', limit: rules.minChoices };
+      if (rules.maxChoices !== undefined && answer.length > rules.maxChoices) return { code: 'maxChoices', limit: rules.maxChoices };
       return undefined;
 
     case 'number':
     case 'rating':
-      if (typeof answer !== 'number') return ['notNumber'];
-      if (question.type === 'rating' && !Number.isInteger(answer)) return ['notListed'];
-      if (rules.min !== undefined && answer < rules.min) return ['min', rules.min];
-      if (rules.max !== undefined && answer > rules.max) return ['max', rules.max];
+      if (typeof answer !== 'number') return { code: 'notNumber' };
+      if (question.type === 'rating' && !Number.isInteger(answer)) return { code: 'notListed' };
+      if (rules.min !== undefined && answer < rules.min) return { code: 'min', limit: rules.min };
+      if (rules.max !== undefined && answer > rules.max) return { code: 'max', limit: rules.max };
       return undefined;
 
     case 'date':
-      return typeof answer === 'string' && isRealDate(answer) ? undefined : ['notDate'];
+      return typeof answer === 'string' && isRealDate(answer) ? undefined : { code: 'notDate' };
 
     case 'shortText':
     case 'longText':
-      if (typeof answer !== 'string') return ['notText'];
-      if (rules.minLength !== undefined && answer.trim().length < rules.minLength) return ['minLength', rules.minLength];
-      if (rules.maxLength !== undefined && answer.length > rules.maxLength) return ['maxLength', rules.maxLength];
-      if (rules.pattern !== undefined && !new RegExp(rules.pattern).test(answer)) return ['pattern'];
+      if (typeof answer !== 'string') return { code: 'notText' };
+      if (rules.minLength !== undefined && answer.trim().length < rules.minLength) return { code: 'minLength', limit: rules.minLength };
+      if (rules.maxLength !== undefined && answer.length > rules.maxLength) return { code: 'maxLength', limit: rules.maxLength };
       return undefined;
   }
 }
 
+export function problemText({ code, limit = 0 }: AnswerProblem, locale: Locale): string {
+  const message: Message = messages[code];
+  return message[locale](limit);
+}
+
 export function validateQuestion(question: Question, answer: Answer | undefined, locale: Locale): string | undefined {
   const problem = findProblem(question, answer);
-  if (!problem) return undefined;
-  const [code, n = 0] = problem;
-  const message: Message = messages[code];
-  return message[locale](n);
+  return problem && problemText(problem, locale);
 }
 
 export function validateQuestions(questions: Question[], answers: Answers, locale: Locale): FieldErrors {
@@ -118,7 +116,12 @@ export function validateQuestions(questions: Question[], answers: Answers, local
   return errors;
 }
 
-/** Checks only the questions this respondent can see. */
-export function validate(version: SurveyVersion, answers: Answers, locale: Locale): FieldErrors {
-  return validateQuestions(visibleQuestions(version, answers), answers, locale);
+/** Checks only the questions this respondent can see. The Java service has the same rules; see fixtures/rules.json. */
+export function checkAnswers(version: SurveyVersion, answers: Answers): Record<string, AnswerProblem> {
+  const problems: Record<string, AnswerProblem> = {};
+  for (const question of visibleQuestions(version, answers)) {
+    const problem = findProblem(question, answers[question.id]);
+    if (problem) problems[question.id] = problem;
+  }
+  return problems;
 }
