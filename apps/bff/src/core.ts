@@ -1,7 +1,8 @@
 import createClient from 'openapi-fetch';
 import type { paths } from './core-api';
 
-const TIMEOUT_MS = 5000;
+// Long enough for the service to start first, when nobody has used it for a while.
+const TIMEOUT_MS = 15_000;
 
 /**
  * The Java service, typed from its own API description (services/core/openapi.json).

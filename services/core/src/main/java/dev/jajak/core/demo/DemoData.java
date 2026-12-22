@@ -15,13 +15,19 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-/** Fills an empty database so the demo has something to show. The passwords are public on purpose. */
-@Component
+/**
+ * Fills an empty database so the demo has something to show, and puts it back on request.
+ * The passwords are public on purpose.
+ */
+@RestController
 @ConditionalOnProperty("jajak.demo")
 class DemoData implements ApplicationRunner {
     private static final int RESPONSES = 56;
@@ -46,7 +52,19 @@ class DemoData implements ApplicationRunner {
         // Two instances starting together would otherwise both see an empty database.
         db.sql("select pg_advisory_xact_lock(1)").query((rs, n) -> n).single();
         if (db.sql("select exists (select from survey)").query(Boolean.class).single()) return;
+        fill();
+    }
 
+    /** Throws away everything visitors changed. */
+    @PostMapping("/demo/reset")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    void reset() throws IOException {
+        db.sql("truncate response, quota_counter, survey_version, survey, member, admin_user").update();
+        fill();
+    }
+
+    private void fill() throws IOException {
         addMember("sari", "Sari");
         addMember("budi", "Budi");
         addAdmin("editor@jajak.test", "Rina", "editor");

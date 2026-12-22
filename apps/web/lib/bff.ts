@@ -3,11 +3,12 @@ import { cookies } from 'next/headers';
 import { cache } from 'react';
 
 const BFF_URL = process.env['BFF_URL'] ?? 'http://localhost:3200';
-const TIMEOUT_MS = 8000;
+// Longer than the BFF's own two tries.
+const TIMEOUT_MS = 32_000;
 
 /** Calls the BFF as the current visitor. Null means not logged in, or not found. */
 async function get<T>(path: string): Promise<T | null> {
-  const res = await fetch(`${BFF_URL}/api/web${path}`, {
+  const res = await fetch(new URL(`/api/web${path}`, BFF_URL), {
     headers: { Cookie: (await cookies()).toString() },
     cache: 'no-store',
     signal: AbortSignal.timeout(TIMEOUT_MS),

@@ -40,7 +40,7 @@ beforeEach(() => {
     calls.push({ route, body: request.body ? await request.json() : undefined });
     return (core[route] ?? json({ code: 'NOT_FOUND' }, 404))();
   };
-  app = createApp({ core: createCore('http://core.test', send), sessions: memorySessions(), origins: [ORIGIN] });
+  app = createApp({ core: createCore('http://core.test', send), sessions: memorySessions(), origins: [ORIGIN], cronSecret: 'secret' });
 });
 
 const call = (cookie: string, method: string, path: string, body?: unknown) =>
@@ -132,6 +132,18 @@ describe('when the Java service is down', () => {
     core[submit] = json({}, 500);
     calls = [];
     expect((await call(cookie, 'POST', '/web/surveys/day/submit', { locale: 'en', answers: {} })).status).toBe(503);
+    expect(calls).toHaveLength(1);
+  });
+});
+
+describe('the nightly reset', () => {
+  it('only runs for the scheduler', async () => {
+    core['POST /demo/reset'] = () => new Response(null, { status: 204 });
+    const reset = (headers: Record<string, string>) => app.request('/api/cron/reset-demo', { headers });
+    expect((await reset({})).status).toBe(401);
+    expect((await reset({ Authorization: 'Bearer undefined' })).status).toBe(401);
+    expect(calls).toEqual([]);
+    expect((await reset({ Authorization: 'Bearer secret' })).status).toBe(204);
     expect(calls).toHaveLength(1);
   });
 });

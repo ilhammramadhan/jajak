@@ -78,6 +78,16 @@ class ApiTest {
         assertThat(page.at("/version/version").asInt()).isEqualTo(1);
     }
 
+    @Test
+    void resetPutsTheDemoDataBack() {
+        submit("a-day-with-your-child", "sari", COMPLETE);
+        db.sql("update survey set status = 'closed'").update();
+        assertThat(post("/demo/reset", Map.of()).getStatusCode().value()).isEqualTo(204);
+        assertThat(get("/open-surveys")).hasSize(2);
+        assertThat(quota("day", "surabaya")).containsExactly(12, 12, 2);
+        assertThat(db.sql("select count(*) from response").query(Integer.class).single()).isEqualTo(56);
+    }
+
     /** A query that never gives its connection back only shows once the pool of 10 runs out. */
     @Test
     void readsGiveTheirDatabaseConnectionBack() {

@@ -81,9 +81,11 @@ interface AppOptions {
   sessions: SessionStore;
   /** The addresses of our own apps. */
   origins: string[];
+  /** Vercel sends this with its scheduled calls. Without one, nobody can reset the demo. */
+  cronSecret?: string | undefined;
 }
 
-export function createApp({ core, sessions, origins }: AppOptions) {
+export function createApp({ core, sessions, origins, cronSecret }: AppOptions) {
   const memberSessions = new Sessions<Member>(sessions, 'jajak_member');
   const adminSessions = new Sessions<AdminUser>(sessions, 'jajak_admin');
 
@@ -101,6 +103,12 @@ export function createApp({ core, sessions, origins }: AppOptions) {
     if (error instanceof HTTPException) return error.getResponse();
     console.error(error);
     return c.json({ code: 'INTERNAL' }, 500);
+  });
+
+  app.get('/cron/reset-demo', async (c) => {
+    if (!cronSecret || c.req.header('Authorization') !== `Bearer ${cronSecret}`) fail(401, 'UNAUTHENTICATED');
+    await get(core.POST('/demo/reset'));
+    return c.body(null, 204);
   });
 
   // Public site

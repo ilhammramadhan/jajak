@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
-export const ADMIN = 'http://localhost:4100';
+export const ADMIN = process.env['E2E_ADMIN_URL'] ?? 'http://localhost:4100';
 
 export async function loginAdmin(page: Page, role: 'editor' | 'viewer') {
   await page.goto(`${ADMIN}/login`);

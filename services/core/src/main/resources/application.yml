@@ -8,7 +8,10 @@ spring:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/jajak}
     username: ${DATABASE_USER:${user.name}}
     password: ${DATABASE_PASSWORD:}
-    hikari.maximum-pool-size: 10
+    hikari:
+      maximum-pool-size: 10
+      # Several copies of this service may run at once, so each one only opens what it needs.
+      minimum-idle: 1
   mvc.problemdetails.enabled: true
 springdoc.api-docs.enabled: ${API_DOCS:true}
 # Fills an empty database with two surveys, demo accounts and responses.

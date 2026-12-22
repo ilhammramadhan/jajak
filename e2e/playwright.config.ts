@@ -4,6 +4,9 @@ const ports = { web: 4000, admin: 4100, bff: 4200, core: 4300 };
 const url = (app: keyof typeof ports) => `http://localhost:${String(ports[app])}`;
 const DB = 'jajak_e2e';
 
+// Set both to test a site that is already running, such as the live one. Its data does change.
+const live = process.env['E2E_WEB_URL'];
+
 /** The whole system: production builds of both apps, the BFF, Java and a fresh Postgres database. */
 export default defineConfig({
   testDir: '.',
@@ -12,12 +15,12 @@ export default defineConfig({
   workers: 1,
   forbidOnly: !!process.env['CI'],
   reporter: 'list',
-  use: { baseURL: url('web'), trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+  use: { baseURL: live ?? url('web'), trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'phone', use: devices['Pixel 7'], testIgnore: /admin/ },
   ],
-  webServer: [
+  webServer: live ? [] : [
     {
       name: 'core',
       command: `dropdb --if-exists --force ${DB} && createdb ${DB} && ./gradlew bootRun`,

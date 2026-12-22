@@ -316,6 +316,17 @@
         "tags" : [ "account-controller" ]
       }
     },
+    "/demo/reset" : {
+      "post" : {
+        "operationId" : "reset",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "demo-data" ]
+      }
+    },
     "/members/{id}" : {
       "get" : {
         "operationId" : "member",
