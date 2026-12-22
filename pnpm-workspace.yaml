@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+# Both ship prebuilt binaries, so their install scripts aren't needed.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false

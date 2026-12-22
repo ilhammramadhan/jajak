@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Jajak: survei seputar kehidupan keluarga",
+    "description": "Survei singkat untuk orang tua, dalam bahasa Indonesia dan Inggris. Jawaban tersimpan, bisa dilanjutkan nanti."
+  },
+  "nav": { "home": "Beranda Jajak", "mySurveys": "Survei saya", "login": "Masuk", "logout": "Keluar", "language": "Bahasa", "skip": "Langsung ke isi" },
+  "home": {
+    "title": "Berapa usia si bungsu sekarang?",
+    "intro": "Jajak berisi survei singkat tentang keseharian keluarga. Pilih usia anak untuk mulai, pertanyaannya akan menyesuaikan.",
+    "chartLabel": "Pilih usia anak bungsu Anda",
+    "ages": { "baby": "Di bawah 1 tahun", "toddler": "1–3 tahun", "preschool": "4–6 tahun", "school": "7–12 tahun" },
+    "listTitle": "Survei yang dibuka",
+    "minutes": "Sekitar {count} menit",
+    "start": "Mulai survei",
+    "resume": "Lanjutkan survei",
+    "sent": "Jawaban terkirim"
+  },
+  "login": {
+    "title": "Masuk untuk menjawab",
+    "intro": "Jawaban tersimpan di akun Anda, jadi bisa dilanjutkan kapan saja.",
+    "demo": "Ini versi demo. Pilih akun untuk mencoba:",
+    "as": "Masuk sebagai {name}",
+    "sari": "Punya bayi, tinggal di Bandung",
+    "budi": "Punya anak SD, tinggal di Jakarta"
+  },
+  "survey": {
+    "start": "Mulai survei",
+    "next": "Lanjut",
+    "back": "Kembali",
+    "review": "Periksa jawaban",
+    "send": "Kirim jawaban",
+    "sending": "Mengirim…",
+    "progress": "{answered} dari {total} pertanyaan terjawab",
+    "progressShort": "{answered} dari {total}",
+    "startNext": "Mulai survei berikutnya",
+    "saving": "Menyimpan…",
+    "saved": "Jawaban tersimpan",
+    "saveFailed": "Belum tersimpan. Cek koneksi Anda, lalu lanjutkan. Kami coba simpan lagi setelah jawaban berikutnya.",
+    "sendFailed": "Jawaban belum terkirim. Cek koneksi Anda, lalu coba lagi.",
+    "fixErrors": "{count} pertanyaan perlu diperiksa.",
+    "reviewTitle": "Periksa jawaban Anda",
+    "reviewIntro": "Jawaban tidak bisa diubah setelah dikirim.",
+    "change": "Ubah",
+    "changeLabel": "Ubah jawaban: {question}",
+    "empty": "Tidak dijawab",
+    "doneTitle": "Jawaban Anda sudah kami terima. Terima kasih!",
+    "doneBody": "Survei “{title}” selesai.",
+    "fullTitle": "Kuota untuk kelompok Anda sudah penuh",
+    "fullBody": "Jawaban dari keluarga seperti Anda sudah cukup, jadi survei ini tidak perlu diselesaikan. Jawaban yang sudah diisi tetap tersimpan.",
+    "otherSurveys": "Lihat survei lain",
+    "facts": "Sekitar {minutes} menit. Jawaban tersimpan otomatis."
+  },
+  "mySurveys": {
+    "title": "Survei saya",
+    "emptyTitle": "Belum ada survei yang dimulai",
+    "emptyBody": "Survei yang Anda mulai akan muncul di sini dan bisa dilanjutkan kapan saja.",
+    "in_progress": "Belum selesai",
+    "completed": "Jawaban terkirim",
+    "screened_out": "Kuota sudah penuh"
+  },
+  "campaign": {
+    "title": "Hari ini anak Anda ngemil apa?",
+    "intro": "Pilih satu untuk menjawab. Setelah itu ada beberapa pertanyaan singkat.",
+    "label": "Pilih camilan utama hari ini"
+  },
+  "notFound": { "title": "Halaman ini tidak ada", "body": "Surveinya mungkin sudah ditutup, atau tautannya tidak lengkap." }
+}

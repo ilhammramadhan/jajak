@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Jajak: surveys about family life",
+    "description": "Short surveys for parents, in English and Bahasa Indonesia. Save your progress and finish later."
+  },
+  "nav": { "home": "Jajak home", "mySurveys": "My surveys", "login": "Log in", "logout": "Log out", "language": "Language", "skip": "Skip to content" },
+  "home": {
+    "title": "How old is your youngest?",
+    "intro": "Jajak runs short surveys about everyday family life. Pick an age to start one, and the questions will fit your child.",
+    "chartLabel": "Choose your youngest child's age",
+    "ages": { "baby": "Under 1 year", "toddler": "1 to 3 years", "preschool": "4 to 6 years", "school": "7 to 12 years" },
+    "listTitle": "Open surveys",
+    "minutes": "About {count, plural, one {# minute} other {# minutes}}",
+    "start": "Start survey",
+    "resume": "Continue survey",
+    "sent": "Answers sent"
+  },
+  "login": {
+    "title": "Log in to answer",
+    "intro": "Your account keeps your answers, so you can stop and finish later.",
+    "demo": "This is a demo. Choose a member to look around as:",
+    "as": "Continue as {name}",
+    "sari": "Has a baby in Bandung",
+    "budi": "Has a child in primary school in Jakarta"
+  },
+  "survey": {
+    "start": "Start survey",
+    "next": "Continue",
+    "back": "Back",
+    "review": "Check my answers",
+    "send": "Send answers",
+    "sending": "Sending…",
+    "progress": "{answered} of {total} questions answered",
+    "progressShort": "{answered} of {total}",
+    "startNext": "Start next survey",
+    "saving": "Saving…",
+    "saved": "Answers saved",
+    "saveFailed": "Not saved. Check your connection, then keep going. We'll try again after your next answer.",
+    "sendFailed": "Your answers weren't sent. Check your connection and try again.",
+    "fixErrors": "{count, plural, one {# question needs} other {# questions need}} your attention.",
+    "reviewTitle": "Check your answers",
+    "reviewIntro": "You can't change them after sending.",
+    "change": "Change",
+    "changeLabel": "Change answer: {question}",
+    "empty": "No answer",
+    "doneTitle": "Your answers are in. Thank you!",
+    "doneBody": "You've finished “{title}”.",
+    "fullTitle": "This survey is full for your group",
+    "fullBody": "We already have enough answers from families like yours, so you don't need to finish this one. What you've answered so far is saved.",
+    "otherSurveys": "See other surveys",
+    "facts": "{minutes, plural, one {About # minute} other {About # minutes}}. Your answers save as you go."
+  },
+  "mySurveys": {
+    "title": "My surveys",
+    "emptyTitle": "You haven't started a survey yet",
+    "emptyBody": "Surveys you start show up here, so you can come back and finish them.",
+    "in_progress": "Not finished",
+    "completed": "Answers sent",
+    "screened_out": "Full for your group"
+  },
+  "campaign": {
+    "title": "What did your child snack on today?",
+    "intro": "Pick one to answer. A few more quick questions follow.",
+    "label": "Choose today's main snack"
+  },
+  "notFound": { "title": "This page doesn't exist", "body": "The survey may have closed, or the link may be incomplete." }
+}

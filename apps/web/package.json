@@ -1,0 +1,23 @@
+{
+  "name": "@jajak/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@jajak/survey-schema": "workspace:*",
+    "@jajak/survey-ui": "workspace:*",
+    "next": "^16.5",
+    "next-intl": "^4",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^4",
+    "zustand": "^5"
+  },
+  "devDependencies": { "less": "^4", "less-loader": "^13" }
+}

@@ -1,0 +1,44 @@
+.main {
+  max-width: 560px;
+  padding-top: 48px;
+  padding-bottom: 72px;
+
+  h1 {
+    margin-bottom: 14px;
+  }
+
+  form {
+    display: grid;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  button {
+    display: grid;
+    gap: 2px;
+    padding: 18px 22px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--surface-hover);
+      }
+    }
+  }
+
+  strong {
+    font-size: 18px;
+  }
+}

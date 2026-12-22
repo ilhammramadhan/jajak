@@ -1,0 +1,21 @@
+.bar {
+  overflow: hidden;
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent, #d1265a);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}
