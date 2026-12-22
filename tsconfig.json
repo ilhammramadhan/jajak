@@ -22,7 +22,8 @@
   },
   "include": [
     "packages",
-    "apps/bff"
+    "apps/bff",
+    "e2e"
   ],
   "exclude": [
     "node_modules"

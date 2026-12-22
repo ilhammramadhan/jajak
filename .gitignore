@@ -10,3 +10,5 @@ next-env.d.ts
 .umi
 .umi-production
 .umi-test
+test-results
+playwright-report

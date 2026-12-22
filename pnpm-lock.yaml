@@ -8,6 +8,12 @@ importers:
 
   .:
     devDependencies:
+      '@axe-core/playwright':
+        specifier: ^4.14.1
+        version: 4.14.1(playwright-core@1.66.1)
+      '@playwright/test':
+        specifier: ^1.66.1
+        version: 1.66.1
       '@types/node':
         specifier: ^26
         version: 26.6.12
@@ -104,10 +110,10 @@ importers:
         version: link:../../packages/survey-ui
       next:
         specifier: ^16.5
-        version: 16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0)
+        version: 16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0)
       next-intl:
         specifier: ^4
-        version: 4.17.4(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0))(react@19.3.1)
+        version: 4.17.4(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0))(react@19.3.1)
       react:
         specifier: ^19
         version: 19.3.1
@@ -295,6 +301,12 @@ packages:
 
   '@antfu/utils@0.7.10':
     resolution: {integrity: sha512-+562v9k4aI80m1+VuMHehNJWLOFjBnXn3tdOitzD0il5b7smkSBal4+a3oKiQTbrwMmN/TBUMDvbdoWDehgOww==}
+
+  '@axe-core/playwright@4.14.1':
+    resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      playwright-core: '>= 1.0.0'
 
   '@babel/code-frame@7.22.5':
     resolution: {integrity: sha512-Xmwn266vad+6DAqEB2A6V/CcZVp62BbwVmcOJc2RPuwih1kw02TjQvWVWlcKGbBPd+8/0V5DEkOcizRGYsspYQ==}
@@ -1697,6 +1709,11 @@ packages:
     resolution: {integrity: sha512-POgTXhjrTfbTV63DiFXav4lBHiICLKKwDeaKn9Nphwj7WH6m0hMMCaJkMyRWjgtPFyRKRVoMXXjczsTQRDEhYw==}
     engines: {node: ^12.20.0 || ^14.18.0 || >=16.0.0}
 
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   '@rc-component/async-validator@5.1.2':
     resolution: {integrity: sha512-WYbrZSjzznU1ekD0qFq2qRxt309VoS61MTG5npnFQlKYcoy9IzU8T+ZCIhq5bGAXRbXysABFWTspicMfmWFwow==}
     engines: {node: '>=14.x'}
@@ -2998,6 +3015,10 @@ packages:
   available-typed-arrays@1.0.7:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
+
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
+    engines: {node: '>=4'}
 
   axios@0.27.2:
     resolution: {integrity: sha512-t+yRIyySRTp/wua5xEr+z1q60QmLq8ABsS5O9Me1AsE5dfKqgnCFzwiCZZ/cGNd1lq4/7akDWMxdhVlucjmnOQ==}
@@ -5666,6 +5687,16 @@ packages:
   piscina@4.9.4:
     resolution: {integrity: sha512-RyBDr2VheQ8ZfH3N8SzQZHztqVyOtadTwLnUYof6gdj5161/eu2wNhCbGl5GHnNKDpnkicJYpKtL2J+y/gk6XA==}
 
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   pluralize@8.0.0:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
     engines: {node: '>=4'}
@@ -8317,6 +8348,11 @@ snapshots:
 
   '@antfu/utils@0.7.10': {}
 
+  '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
+    dependencies:
+      axe-core: 4.14.1
+      playwright-core: 1.66.1
+
   '@babel/code-frame@7.22.5':
     dependencies:
       '@babel/highlight': 7.25.9
@@ -8342,7 +8378,7 @@ snapshots:
       '@babel/traverse': 7.29.20(supports-color@10.2.2)
       '@babel/types': 7.29.20
       convert-source-map: 2.0.0
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       gensync: 1.0.0-beta.2
       json5: 2.2.3
       semver: 6.3.2
@@ -8369,11 +8405,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/eslint-parser@7.23.3(@babel/core@7.23.6(supports-color@10.2.2))(eslint@8.35.0(supports-color@8.1.1))':
+  '@babel/eslint-parser@7.23.3(@babel/core@7.23.6(supports-color@10.2.2))(eslint@8.35.0(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.23.6(supports-color@10.2.2)
       '@nicolo-ribaudo/eslint-scope-5-internals': 5.1.1-v1
-      eslint: 8.35.0(supports-color@8.1.1)
+      eslint: 8.35.0(supports-color@10.2.2)
       eslint-visitor-keys: 2.1.0
       semver: 6.3.2
 
@@ -8891,17 +8927,17 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@eslint-community/eslint-utils@4.10.1(eslint@8.35.0(supports-color@8.1.1))':
+  '@eslint-community/eslint-utils@4.10.1(eslint@8.35.0(supports-color@10.2.2))':
     dependencies:
-      eslint: 8.35.0(supports-color@8.1.1)
+      eslint: 8.35.0(supports-color@10.2.2)
       eslint-visitor-keys: 3.4.3
 
   '@eslint-community/regexpp@4.12.4': {}
 
-  '@eslint/eslintrc@2.1.4(supports-color@8.1.1)':
+  '@eslint/eslintrc@2.1.4(supports-color@10.2.2)':
     dependencies:
       ajv: 6.15.0
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       espree: 9.6.1
       globals: 13.24.0
       ignore: 5.3.2
@@ -9073,10 +9109,10 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@humanwhocodes/config-array@0.11.14(supports-color@8.1.1)':
+  '@humanwhocodes/config-array@0.11.14(supports-color@10.2.2)':
     dependencies:
       '@humanwhocodes/object-schema': 2.0.3
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       minimatch: 3.1.5
     transitivePeerDependencies:
       - supports-color
@@ -9087,12 +9123,12 @@ snapshots:
 
   '@iconify/types@2.0.0': {}
 
-  '@iconify/utils@2.1.1(supports-color@8.1.1)':
+  '@iconify/utils@2.1.1(supports-color@10.2.2)':
     dependencies:
       '@antfu/install-pkg': 0.1.1
       '@antfu/utils': 0.7.10
       '@iconify/types': 2.0.0
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       kolorist: 1.8.0
       local-pkg: 0.4.3
     transitivePeerDependencies:
@@ -9550,6 +9586,10 @@ snapshots:
       open: 9.1.0
       picocolors: 1.1.1
       tslib: 2.9.1
+
+  '@playwright/test@1.66.1':
+    dependencies:
+      playwright: 1.66.1
 
   '@rc-component/async-validator@5.1.2':
     dependencies:
@@ -10154,15 +10194,15 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)':
+  '@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
-      '@typescript-eslint/parser': 5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/parser': 5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 5.62.0
-      '@typescript-eslint/type-utils': 5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
-      '@typescript-eslint/utils': 5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
-      debug: 4.4.3(supports-color@8.1.1)
-      eslint: 8.35.0(supports-color@8.1.1)
+      '@typescript-eslint/type-utils': 5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/utils': 5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      debug: 4.4.3(supports-color@10.2.2)
+      eslint: 8.35.0(supports-color@10.2.2)
       graphemer: 1.4.0
       ignore: 5.3.2
       natural-compare-lite: 1.4.1
@@ -10173,13 +10213,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 5.62.0
       '@typescript-eslint/types': 5.62.0
-      '@typescript-eslint/typescript-estree': 5.62.0(supports-color@8.1.1)(typescript@6.0.3)
-      debug: 4.4.3(supports-color@8.1.1)
-      eslint: 8.35.0(supports-color@8.1.1)
+      '@typescript-eslint/typescript-estree': 5.62.0(supports-color@10.2.2)(typescript@6.0.3)
+      debug: 4.4.3(supports-color@10.2.2)
+      eslint: 8.35.0(supports-color@10.2.2)
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -10190,12 +10230,12 @@ snapshots:
       '@typescript-eslint/types': 5.62.0
       '@typescript-eslint/visitor-keys': 5.62.0
 
-  '@typescript-eslint/type-utils@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)':
+  '@typescript-eslint/type-utils@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/typescript-estree': 5.62.0(supports-color@10.2.2)(typescript@6.0.3)
-      '@typescript-eslint/utils': 5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
-      debug: 4.4.3(supports-color@8.1.1)
-      eslint: 8.35.0(supports-color@8.1.1)
+      '@typescript-eslint/utils': 5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      debug: 4.4.3(supports-color@10.2.2)
+      eslint: 8.35.0(supports-color@10.2.2)
       tsutils: 3.21.0(typescript@6.0.3)
     optionalDependencies:
       typescript: 6.0.3
@@ -10218,29 +10258,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/typescript-estree@5.62.0(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/utils@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/types': 5.62.0
-      '@typescript-eslint/visitor-keys': 5.62.0
-      debug: 4.4.3(supports-color@8.1.1)
-      globby: 11.1.0
-      is-glob: 4.0.3
-      semver: 7.8.6
-      tsutils: 3.21.0(typescript@6.0.3)
-    optionalDependencies:
-      typescript: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
-
-  '@typescript-eslint/utils@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)':
-    dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@8.35.0(supports-color@8.1.1))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@8.35.0(supports-color@10.2.2))
       '@types/json-schema': 7.0.15
       '@types/semver': 7.8.0
       '@typescript-eslint/scope-manager': 5.62.0
       '@typescript-eslint/types': 5.62.0
       '@typescript-eslint/typescript-estree': 5.62.0(supports-color@10.2.2)(typescript@6.0.3)
-      eslint: 8.35.0(supports-color@8.1.1)
+      eslint: 8.35.0(supports-color@10.2.2)
       eslint-scope: 5.1.1
       semver: 7.8.6
     transitivePeerDependencies:
@@ -10433,20 +10459,20 @@ snapshots:
       '@babel/runtime': 7.23.6
       query-string: 6.14.1
 
-  '@umijs/lint@4.7.48(eslint@8.35.0(supports-color@8.1.1))(stylelint@14.8.2(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)':
+  '@umijs/lint@4.7.48(eslint@8.35.0(supports-color@10.2.2))(stylelint@14.8.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.23.6(supports-color@10.2.2)
-      '@babel/eslint-parser': 7.23.3(@babel/core@7.23.6(supports-color@10.2.2))(eslint@8.35.0(supports-color@8.1.1))
+      '@babel/eslint-parser': 7.23.3(@babel/core@7.23.6(supports-color@10.2.2))(eslint@8.35.0(supports-color@10.2.2))
       '@stylelint/postcss-css-in-js': 0.38.0(postcss-syntax@0.36.2(postcss@8.5.35))(postcss@8.5.35)(supports-color@10.2.2)
-      '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
-      '@typescript-eslint/parser': 5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/parser': 5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@umijs/babel-preset-umi': 4.7.48(supports-color@10.2.2)
-      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
-      eslint-plugin-react: 7.33.2(eslint@8.35.0(supports-color@8.1.1))
-      eslint-plugin-react-hooks: 4.6.0(eslint@8.35.0(supports-color@8.1.1))
+      eslint-plugin-jest: 27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      eslint-plugin-react: 7.33.2(eslint@8.35.0(supports-color@10.2.2))
+      eslint-plugin-react-hooks: 4.6.0(eslint@8.35.0(supports-color@10.2.2))
       postcss: 8.5.35
       postcss-syntax: 0.36.2(postcss@8.5.35)
-      stylelint-config-standard: 25.0.0(stylelint@14.8.2(supports-color@8.1.1))
+      stylelint-config-standard: 25.0.0(stylelint@14.8.2(supports-color@10.2.2))
     transitivePeerDependencies:
       - eslint
       - jest
@@ -10525,11 +10551,11 @@ snapshots:
 
   '@umijs/max@4.7.48(@babel/core@7.29.21(supports-color@10.2.2))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(debug@4.4.3(supports-color@10.2.2))(dva@2.5.0-beta.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(jiti@2.7.0)(lightningcss@1.33.0)(prettier@3.10.3)(rc-field-form@2.7.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rolldown@1.5.1)(rollup@4.71.1)(sass@1.54.0)(styled-jsx@5.1.6(@babel/core@7.29.21(supports-color@10.2.2))(react@18.3.1))(supports-color@10.2.2)(tsx@4.23.16)(type-fest@4.41.0)(typescript@6.0.3)(webpack@5.114.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(csso@4.2.0)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@2.8.4))':
     dependencies:
-      '@umijs/lint': 4.7.48(eslint@8.35.0(supports-color@8.1.1))(stylelint@14.8.2(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
+      '@umijs/lint': 4.7.48(eslint@8.35.0(supports-color@10.2.2))(stylelint@14.8.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@umijs/plugins': 4.7.48(@babel/core@7.29.21(supports-color@10.2.2))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(antd@4.24.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(debug@4.4.3(supports-color@10.2.2))(dva@2.5.0-beta.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(rc-field-form@2.7.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)(webpack@5.114.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(csso@4.2.0)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@2.8.4))
       antd: 4.24.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      eslint: 8.35.0(supports-color@8.1.1)
-      stylelint: 14.8.2(supports-color@8.1.1)
+      eslint: 8.35.0(supports-color@10.2.2)
+      stylelint: 14.8.2(supports-color@10.2.2)
       umi: 4.7.48(@babel/core@7.29.21(supports-color@10.2.2))(@types/node@26.6.12)(@types/react@19.3.4)(jiti@2.7.0)(lightningcss@1.33.0)(prettier@3.10.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rolldown@1.5.1)(rollup@4.71.1)(sass@1.54.0)(styled-jsx@5.1.6(@babel/core@7.29.21(supports-color@10.2.2))(react@18.3.1))(supports-color@10.2.2)(tsx@4.23.16)(type-fest@4.41.0)(typescript@6.0.3)(webpack@5.114.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(csso@4.2.0)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@2.8.4))
     transitivePeerDependencies:
       - '@babel/core'
@@ -10643,7 +10669,7 @@ snapshots:
 
   '@umijs/preset-umi@4.7.48(@types/node@26.6.12)(@types/react@19.3.4)(jiti@2.7.0)(lightningcss@1.33.0)(rolldown@1.5.1)(rollup@4.71.1)(sass@1.54.0)(styled-jsx@5.1.6(@babel/core@7.29.21(supports-color@10.2.2))(react@18.3.1))(supports-color@10.2.2)(tsx@4.23.16)(type-fest@4.41.0)(typescript@6.0.3)(webpack@5.114.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(csso@4.2.0)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@2.8.4))':
     dependencies:
-      '@iconify/utils': 2.1.1(supports-color@8.1.1)
+      '@iconify/utils': 2.1.1(supports-color@10.2.2)
       '@stagewise/toolbar': 0.6.2
       '@svgr/core': 6.5.1(supports-color@10.2.2)
       '@umijs/ast': 4.7.48(supports-color@10.2.2)
@@ -11237,6 +11263,8 @@ snapshots:
   available-typed-arrays@1.0.7:
     dependencies:
       possible-typed-array-names: 1.1.0
+
+  axe-core@4.14.1: {}
 
   axios@0.27.2(debug@4.4.3(supports-color@10.2.2)):
     dependencies:
@@ -11843,12 +11871,6 @@ snapshots:
     optionalDependencies:
       supports-color: 10.2.2
 
-  debug@4.4.3(supports-color@8.1.1):
-    dependencies:
-      ms: 2.1.3
-    optionalDependencies:
-      supports-color: 8.1.1
-
   decamelize-keys@1.1.1:
     dependencies:
       decamelize: 1.2.0
@@ -12335,28 +12357,28 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-plugin-jest@27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3):
+  eslint-plugin-jest@27.2.3(@typescript-eslint/eslint-plugin@5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3):
     dependencies:
-      '@typescript-eslint/utils': 5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
-      eslint: 8.35.0(supports-color@8.1.1)
+      '@typescript-eslint/utils': 5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+      eslint: 8.35.0(supports-color@10.2.2)
     optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@8.35.0(supports-color@8.1.1))(supports-color@10.2.2)(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@8.35.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  eslint-plugin-react-hooks@4.6.0(eslint@8.35.0(supports-color@8.1.1)):
+  eslint-plugin-react-hooks@4.6.0(eslint@8.35.0(supports-color@10.2.2)):
     dependencies:
-      eslint: 8.35.0(supports-color@8.1.1)
+      eslint: 8.35.0(supports-color@10.2.2)
 
-  eslint-plugin-react@7.33.2(eslint@8.35.0(supports-color@8.1.1)):
+  eslint-plugin-react@7.33.2(eslint@8.35.0(supports-color@10.2.2)):
     dependencies:
       array-includes: 3.2.1
       array.prototype.flatmap: 1.3.3
       array.prototype.tosorted: 1.1.4
       doctrine: 2.1.0
       es-iterator-helpers: 1.4.0
-      eslint: 8.35.0(supports-color@8.1.1)
+      eslint: 8.35.0(supports-color@10.2.2)
       estraverse: 5.3.0
       jsx-ast-utils: 3.3.5
       minimatch: 3.1.5
@@ -12379,30 +12401,30 @@ snapshots:
       esrecurse: 4.3.0
       estraverse: 5.3.0
 
-  eslint-utils@3.0.0(eslint@8.35.0(supports-color@8.1.1)):
+  eslint-utils@3.0.0(eslint@8.35.0(supports-color@10.2.2)):
     dependencies:
-      eslint: 8.35.0(supports-color@8.1.1)
+      eslint: 8.35.0(supports-color@10.2.2)
       eslint-visitor-keys: 2.1.0
 
   eslint-visitor-keys@2.1.0: {}
 
   eslint-visitor-keys@3.4.3: {}
 
-  eslint@8.35.0(supports-color@8.1.1):
+  eslint@8.35.0(supports-color@10.2.2):
     dependencies:
-      '@eslint/eslintrc': 2.1.4(supports-color@8.1.1)
+      '@eslint/eslintrc': 2.1.4(supports-color@10.2.2)
       '@eslint/js': 8.35.0
-      '@humanwhocodes/config-array': 0.11.14(supports-color@8.1.1)
+      '@humanwhocodes/config-array': 0.11.14(supports-color@10.2.2)
       '@humanwhocodes/module-importer': 1.0.1
       '@nodelib/fs.walk': 1.2.8
       ajv: 6.15.0
       chalk: 4.1.2
       cross-spawn: 7.1.2
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       doctrine: 3.0.0
       escape-string-regexp: 4.0.0
       eslint-scope: 7.2.2
-      eslint-utils: 3.0.0(eslint@8.35.0(supports-color@8.1.1))
+      eslint-utils: 3.0.0(eslint@8.35.0(supports-color@10.2.2))
       eslint-visitor-keys: 3.4.3
       espree: 9.6.1
       esquery: 1.7.0
@@ -13808,7 +13830,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  next-intl@4.17.4(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0))(react@19.3.1):
+  next-intl@4.17.4(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0))(react@19.3.1):
     dependencies:
       '@eloqnt/extractor': 0.1.2(@swc/helpers@0.5.24)
       '@eloqnt/icu-minify': 4.16.1
@@ -13818,7 +13840,7 @@ snapshots:
       '@parcel/watcher': 2.6.0
       '@swc/core': 1.16.32(@swc/helpers@0.5.24)
       negotiator: 1.1.0
-      next: 16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0)
+      next: 16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0)
       react: 19.3.1
       use-intl: 4.16.2(@types/react@19.3.4)(react@19.3.1)
     optionalDependencies:
@@ -13828,7 +13850,7 @@ snapshots:
 
   next-tick@1.1.0: {}
 
-  next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0):
+  next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.54.0):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -13848,6 +13870,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.5.3
       '@next/swc-win32-arm64-msvc': 16.5.3
       '@next/swc-win32-x64-msvc': 16.5.3
+      '@playwright/test': 1.66.1
       babel-plugin-react-compiler: 1.0.0
       sass: 1.54.0
       sharp: 0.35.6(@types/node@26.6.12)
@@ -14265,6 +14288,12 @@ snapshots:
   piscina@4.9.4:
     optionalDependencies:
       '@napi-rs/nice': 1.1.1
+
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
 
   pluralize@8.0.0: {}
 
@@ -16114,22 +16143,22 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.21(supports-color@10.2.2)
 
-  stylelint-config-recommended@7.0.0(stylelint@14.8.2(supports-color@8.1.1)):
+  stylelint-config-recommended@7.0.0(stylelint@14.8.2(supports-color@10.2.2)):
     dependencies:
-      stylelint: 14.8.2(supports-color@8.1.1)
+      stylelint: 14.8.2(supports-color@10.2.2)
 
-  stylelint-config-standard@25.0.0(stylelint@14.8.2(supports-color@8.1.1)):
+  stylelint-config-standard@25.0.0(stylelint@14.8.2(supports-color@10.2.2)):
     dependencies:
-      stylelint: 14.8.2(supports-color@8.1.1)
-      stylelint-config-recommended: 7.0.0(stylelint@14.8.2(supports-color@8.1.1))
+      stylelint: 14.8.2(supports-color@10.2.2)
+      stylelint-config-recommended: 7.0.0(stylelint@14.8.2(supports-color@10.2.2))
 
-  stylelint@14.8.2(supports-color@8.1.1):
+  stylelint@14.8.2(supports-color@10.2.2):
     dependencies:
       balanced-match: 2.0.0
       colord: 2.14.1
       cosmiconfig: 7.1.0
       css-functions-list: 3.3.3
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       execall: 2.0.0
       fast-glob: 3.3.3
       fastest-levenshtein: 1.0.16

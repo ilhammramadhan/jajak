@@ -226,7 +226,7 @@ export function SurveyFlow({ survey, prefill, step: urlStep, nextSurvey }: Surve
   const total = questions.length;
 
   return (
-    <div className={styles['stage']}>
+    <main id="content" className={styles['stage']}>
       {isOpen && (
         <div className={styles['top']}>
           <button type="button" onClick={back}>
@@ -252,7 +252,7 @@ export function SurveyFlow({ survey, prefill, step: urlStep, nextSurvey }: Surve
       )}
       {stage === 'full' && <div className={styles['top']} />}
 
-      <main id="content" className={styles['sheet']}>
+      <div className={styles['sheet']}>
         {stage === 'intro' && (
           <section className={styles['step']}>
             <div>
@@ -392,7 +392,7 @@ export function SurveyFlow({ survey, prefill, step: urlStep, nextSurvey }: Surve
             </div>
           </section>
         )}
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

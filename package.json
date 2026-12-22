@@ -4,13 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm --parallel --filter './apps/*' dev",
-    "build": "pnpm --filter @jajak/web build",
+    "build": "pnpm --filter @jajak/web --filter @jajak/admin build",
     "typecheck": "tsc --noEmit && pnpm --filter @jajak/web typecheck && pnpm --filter @jajak/admin typecheck",
     "test": "vitest run",
     "dev:core": "cd services/core && ./gradlew bootRun",
-    "test:core": "cd services/core && ./gradlew test"
+    "test:core": "cd services/core && ./gradlew test",
+    "test:e2e": "BFF_URL=http://localhost:4200 pnpm build && playwright test --config e2e"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",

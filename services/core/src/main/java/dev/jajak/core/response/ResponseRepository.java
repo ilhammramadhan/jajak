@@ -162,6 +162,7 @@ class ResponseRepository {
                 .param("survey", surveyId)
                 .param("quotas", quotaIds.toArray(String[]::new))
                 .query((rs, n) -> Map.entry(rs.getString("quota_id"), rs.getInt("completed")))
+                .list()
                 .stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
@@ -178,6 +179,7 @@ class ResponseRepository {
         var counts = db.sql("select quota_id, completed from quota_counter where survey_id = :survey")
                 .param("survey", surveyId)
                 .query((rs, n) -> Map.entry(rs.getString("quota_id"), rs.getInt("completed")))
+                .list()
                 .stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
         return quotas.stream().filter(q -> counts.getOrDefault(q.id(), 0) >= q.cap()).map(Survey.Quota::id).toList();

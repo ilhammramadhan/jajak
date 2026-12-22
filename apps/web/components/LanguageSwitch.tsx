@@ -15,7 +15,7 @@ export function LanguageSwitch() {
   const other = current === 'en' ? 'id' : 'en';
 
   return (
-    <Link href={{ pathname, query: step ? { step } : {} }} locale={other} lang={other} className={styles['switch']} aria-label={`${t('language')}: ${names[other]}`}>
+    <Link href={{ pathname, query: step ? { step } : {} }} locale={other} lang={other} className={styles['switch']} aria-label={`${t('language')}: ${other.toUpperCase()}, ${names[other]}`}>
       <span className={styles['short']}>{other.toUpperCase()}</span>
       <span className={styles['full']}>{names[other]}</span>
     </Link>

@@ -44,6 +44,7 @@ class ApiTest {
     static void database(DynamicPropertyRegistry registry) {
         registry.add("spring.datasource.url", () -> POSTGRES.getJdbcUrl("postgres", "postgres"));
         registry.add("spring.datasource.username", () -> "postgres");
+        registry.add("spring.datasource.hikari.connection-timeout", () -> 2000);
     }
 
     /** Back to the demo data, without the test members' answers and surveys. */
@@ -75,6 +76,16 @@ class ApiTest {
         assertThat(page.at("/answers/childAge").asText()).isEqualTo("baby");
         assertThat(page.at("/state").asText()).isEqualTo("in_progress");
         assertThat(page.at("/version/version").asInt()).isEqualTo(1);
+    }
+
+    /** A query that never gives its connection back only shows once the pool of 10 runs out. */
+    @Test
+    void readsGiveTheirDatabaseConnectionBack() {
+        for (var path : List.of(DAY + "?memberId=sari", "/open-surveys", "/surveys", "/surveys/day", "/surveys/day/responses", "/surveys/day/versions/1", "/members/sari")) {
+            for (int n = 0; n < 11; n++) {
+                assertThat(http.getForEntity(path, JsonNode.class).getStatusCode().value()).as(path).isEqualTo(200);
+            }
+        }
     }
 
     @Test

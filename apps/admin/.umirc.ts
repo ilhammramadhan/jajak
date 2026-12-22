@@ -39,7 +39,7 @@ export default defineConfig({
     },
   ],
   // Without changeOrigin: it would also rewrite the Origin header, which the BFF checks.
-  proxy: { '/api': { target: 'http://localhost:3200' } },
+  proxy: { '/api': { target: process.env['BFF_URL'] ?? 'http://localhost:3200' } },
   routes: [
     { path: '/login', component: 'Login', layout: false },
     { path: '/', redirect: '/surveys' },
